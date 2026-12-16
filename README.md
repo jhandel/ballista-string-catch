@@ -85,7 +85,7 @@ Every part the string load passes through is flat steel cut from ⅛″ sheet an
 
 Cut each DXF (millimetres) **four times**: two layers for each side.
 
-**Buying the hardware:** [BOM.md](BOM.md) lists an Amazon listing for every off-the-shelf part, with quantities and notes on the few that need cutting or winding ([bom.csv](bom.csv) for a spreadsheet).
+**Buying everything:** [BOM.md](BOM.md) has an Amazon listing for every bought part and for the less common tools, with quantities, fallbacks, the four parts that need a small job before assembly (cut, wind or move a hole), and where to order the steel plates ([bom.csv](bom.csv) for a spreadsheet). The same list is on the [web page](https://jhandel.github.io/ballista-string-catch/#bom).
 
 ## Files
 
@@ -95,7 +95,7 @@ Cut each DXF (millimetres) **four times**: two layers for each side.
 | [catch_exploded.step](docs/files/catch_exploded.step) | The same parts pulled apart along the bolt axes |
 | [catch_exploded.glb](docs/files/catch_exploded.glb) | Exploded model for any glTF viewer (Windows 3D Viewer, Blender, phone AR) |
 | [steel_*_x4.dxf](docs/files/) | Laser-cut outlines for the three plates, in mm |
-| [BOM.md](BOM.md) | Amazon shopping list for every off-the-shelf part |
+| [BOM.md](BOM.md) | Shopping list: every bought part and tool, with order links |
 | [stock_templates_print_at_100pct.pdf](docs/files/stock_templates_print_at_100pct.pdf) | Full-size drilling and pocket templates for US Letter. Print at 100% and check the scale bars. |
 | [jig_pocket_router_template.stl](docs/files/jig_pocket_router_template.stl) | 3D-printed router template for the side pockets (245 × 204 × 12.7 mm; needs a 250 × 210 mm bed). Flip it for the other face. |
 | [jig_drill_guides.stl](docs/files/jig_drill_guides.stl) | Drill guide blocks for ⅝″, ½″ and 5/16″ holes through 3¾″ of wood |

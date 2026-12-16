@@ -16,6 +16,7 @@ t = (t.replace("/*EXPLODED*/", x["svg"])
       .replace("/*XPARTS*/", "".join(f"<li><b>{n}</b><span>{w}</span><em>× {q}</em></li>" for n, w, q in x["parts"])))
 m3 = json.load(open("out/catch_3d.json"))
 t = t.replace("/*STOCKLEN*/", f'{m3["stock_len_in"]:g}')
+t = t.replace("/*BOM*/", open("out/bom_section.html").read())
 assert "/*" not in t.split("<script")[0], "unfilled placeholder"
 open("index.html", "w").write(t)
 print(len(t))
