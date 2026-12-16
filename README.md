@@ -97,7 +97,7 @@ Cut each DXF (millimetres) **four times**: two layers for each side.
 | [BOM.md](BOM.md) | Shopping list: every bought part and tool, with order links |
 | [stock_templates_print_at_100pct.pdf](docs/files/stock_templates_print_at_100pct.pdf) | Full-size drilling and pocket templates for US Letter. Print at 100% and check the scale bars. |
 | [jig_pocket_router_template.stl](docs/files/jig_pocket_router_template.stl) | 3D-printed router template for the side pockets (245 × 204 × 12.7 mm; needs a 250 × 210 mm bed). Flip it for the other face. |
-| [jig_drill_guides.stl](docs/files/jig_drill_guides.stl) | Drill guide blocks for ⅝″, ½″ and 5/16″ holes through 3¾″ of wood |
+| [jig_drill_plate.stl](docs/files/jig_drill_plate.stl) | One-piece drill plate for all eight through holes (244 × 122 × 50 mm; needs a 250 × 210 mm bed). Lip registers on the stock's top face; 25 mm guide bores; clamp pads. Prints with no supports. |
 | [exploded_view.svg](docs/files/exploded_view.svg) | Printable exploded drawing with the parts list |
 
 The 3D model was checked for clashes, assembled and exploded. Every pair of parts was intersected, and the only overlaps are deliberate: the roll pins are a press fit, and the screw eye threads into its pilot hole.
@@ -130,8 +130,8 @@ The screw eye goes in the bottom face on the centreline, 3 25/32″ ahead of the
 Order of work:
 
 1. **Mark** the axle line square round all four faces.
-2. **Template.** Tape side template A to one face and B to the other, then punch every centre.
-3. **Drill** A, P, S1, S2 and M1–M4 with the guide blocks, halfway from each side.
+2. **Clamp the drill plate** on side A: lip over the top face, both V notches on the axle line, a bar clamp through each CLAMP pad from the bottom edge, and a scrap board clamped on side B behind the holes.
+3. **Drill** all eight holes straight through from side A with 6″ bits, each the size stamped beside its bore (⅝″ A; ½″ P and M1–M4; 5/16″ S1 and S2). Run each bit through its bore by hand once first, and back out to clear chips every inch or so.
 4. **Rout face A.** Pin the router template with ½″ dowels through M1–M4 and add carpet tape. Use a ½″ top-bearing pattern bit 5⁄16″ deep, in two passes, clockwise round the window.
 5. **Rout face B.** Flip the template and repeat on the other face.
 6. **Finish.** Pilot and fit the screw eye. Leave L for assembly.

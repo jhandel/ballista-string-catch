@@ -83,10 +83,10 @@ SECTIONS = [
    "Claw faces, sear noses and both pivots. The lanyard-pull figures assume lubricated steel.",
    "Moly AP 43003", "https://www.amazon.com/Anti-Seize-Technology-Metal-Assembly-Paste/dp/B00VM2S1LU"),
  ]),
- ("Tools for this build", "The sizes a general workshop may not have. Ordinary drill bits (5/16″, ½″, ⅛″, 5/32″), a router, a drill press or guide blocks, a vise and a cutoff wheel or hacksaw are assumed.", [
+ ("Tools for this build", "The sizes a general workshop may not have. Ordinary drill bits (½″, which is already 6″ long as a standard bit, plus ⅛″ and 5/32″), a router, a vise and a cutoff wheel or hacksaw are assumed.", [
   ("", "⅝″ drill bit, for the claw axle hole through the wood", "1",
    "Hertel HSS drill, 5/8″, 1/2″ reduced shank, 6″ long", "https://www.amazon.com/Hertel-Reduced-Cutting-Finish-Straight-Cylindrical/dp/B0FR9YZCP7", "1", "",
-   "Hole A, drilled halfway from each side.", "", ""),
+   "Hole A, straight through from side A in the drill plate. It needs 4¾″ past the chuck, so 6″ long.", "", ""),
   ("", "½″ top-bearing pattern bit", "1",
    "Freud 42-116 flush trim bit, 1/2″ diameter, 1/2″ shank, bearing", "https://www.amazon.com/Freud-Bearing-Flush-Shank-42-116/dp/B0000225YD", "1", "",
    "Pockets, 5⁄16″ deep, following the printed router template. Check the bearing is on top (shank end) for template work.", "", ""),
@@ -94,6 +94,10 @@ SECTIONS = [
    "DEWALT DW1611 3/8″ × 6″ aircraft drill bit", "https://www.amazon.com/clp/B006EHMLJ6", "1", "",
    "Claw-lock hole L at assembly: one pass through both frame plates, both claws and the stock (4¼″).",
    "Greycore 3/8″ × 6″ aircraft bit, 2-pack", "https://www.amazon.com/Greycore-Tools-Aircraft-Extension-2-Pack/dp/B0FPRMF3XV"),
+  ("", "5/16″ × 6″ long drill bit", "1",
+   "Brixwell 5/16″ × 6″ aircraft extension bit", "https://www.amazon.com/Brixwell-DBHSSair3316193-Aircraft-Extension-Cutting/dp/B0FXX5JDFM", "1", "",
+   "Stop holes S1 and S2, straight through the drill plate: a standard 5/16″ bit (4½″) is too short to reach through 3¾″ of wood plus the 25 mm guide.",
+   "Irwin 66720 5/16″ × 6″ aircraft bit", "https://www.amazon.com/Irwin/dp/B01M01PTSL"),
   ("", "⅜″ chucking reamer", "1",
    "HSS 3/8″ chucking reamer, straight shank, straight flute", "https://www.amazon.com/HSS-Chucking-Reamer-Straight-Shank/dp/B008TWVFZK", "1", "",
    "Brings the steel in hole L to a true ⅜″ so the safety pin slides in cleanly.", "", ""),
@@ -113,7 +117,7 @@ NOT_AMAZON = [
   "(2) nitrogen or air assist leaves a clean edge, while oxygen leaves oxide scale that must come off the claw notch, sear nose and holes before you stone them, because scale flakes under load; "
   "(3) knock the dross off the underside so each pair of layers sits dead flat; (4) number the layers as they come off the bed and keep each pair facing the same way.", []),
  ("Stock", "Two 2×6s and a strip of ¾″ plywood, laminated to 3¾″ × 5½″: a lumber yard or home centre.", []),
- ("3D-printed jigs", "The router template and drill guide blocks (STL in docs/files/). Print them yourself or through a print service; the template needs a 250 × 210 mm bed, or use the paper template on MDF.", []),
+ ("3D-printed jigs", "The router template and the one-piece drill plate (STL in docs/files/). Print them yourself or through a print service in PETG or ASA; both need a 250 × 210 mm bed. The router template can also be made from the paper template on MDF.", []),
 ]
 
 # Where to buy: (key, note). Keys: store = Home Depot / Lowe's shelf item; check = sometimes in store, look first;
@@ -140,6 +144,7 @@ WHERE = {
  "Molybdenum": ("auto", "Sold as moly assembly lube."),
  "⅝″ drill bit": ("store", ""),
  "½″ top-bearing": ("store", "Home Depot has the Diablo DR50102."),
+ "5/16″ × 6″": ("check", "Aircraft-length bits are sometimes in store (Irwin)."),
  "⅜″ × 6″": ("check", "Aircraft-length bits are sometimes in store."),
  "⅜″ chucking reamer": ("amazon", ""),
  "½″ hardwood": ("store", ""),

@@ -6,7 +6,7 @@ Side-pocket layout: the stock stays solid. Each side face gets one shallow pocke
 Writes:
   out/stock_templates_print_at_100pct.pdf   1:1 printable templates (US Letter, print at Actual size)
   out/jig_pocket_router_template.scad/.stl  router template for the side pockets (same one both faces: flip it)
-  out/jig_drill_guides.scad/.stl            square drill guide blocks (5/8, 1/2, 5/16)
+  out/jig_drill_plate.scad/.stl             one-piece drill plate: all eight through holes, lip on the stock top, clamp pads
   out/stock_cuts.json                       SVG overview + hole table for the web page
 Coordinates: mm, X forward (toward the prod) from the claw axle, Y up, stock top = y_top.
 """
@@ -40,6 +40,7 @@ for m in (M1, M2, M3, M4):
 assert min(tpl_plate.exterior.distance(Point(p)) for p in pocket_tpl.exterior.coords) > 12, "template border too thin"
 TPL_SIZE = [round(TX1 - TX0), round(TY1 - TY0), TP["t"]]
 
+
 def inch(mm, dp=2):
     return f"{mm / 25.4:.{dp}f}″"
 def frac(mm):
@@ -69,6 +70,52 @@ for k, lab, c, d, dt, note in H:
                   "x_mm": round(c[0], 1), "below_top_mm": round(YT - c[1], 1),
                   "x": ("ahead " if c[0] > 0.05 else "behind " if c[0] < -0.05 else "") + (both(abs(c[0])) if abs(c[0]) > 0.05 else "on the line"),
                   "down": both(YT - c[1])})
+
+# one-piece drill plate: every through hole in one printed lattice plate, 25 mm thick so each bore is a 25 mm guide.
+# A lip along its top edge hooks over the stock's top face (registers the height), V notches sit on the axle line,
+# two solid pads take clamps. Drill straight through from side A with a scrap backer clamped on side B.
+from shapely.geometry import LineString
+from shapely.ops import unary_union as _uu
+DP = dict(t=25.0, wall=7.0, frame=10.0, rib=6.0, lip=25.0, lip_t=8.0, pad_r=20.0, clear=0.3, edge=4.0)
+DRILL = [h for h in H if h[5] == "through"]
+dp_bore = {k: (Point(c), (d + DP["clear"]) / 2) for k, lab, c, d, dt, note in DRILL}
+dp_bossR = {k: r + DP["wall"] for k, (c, r) in dp_bore.items()}
+DX0 = min(c.x - dp_bossR[k] for k, (c, r) in dp_bore.items()) - DP["edge"]
+DX1 = max(c.x + dp_bossR[k] for k, (c, r) in dp_bore.items()) + DP["edge"]
+DY1 = YT + DP["lip_t"]                                                      # plate runs up flush with the lip's top
+DY0 = min(c.y - dp_bossR[k] for k, (c, r) in dp_bore.items()) - DP["edge"]
+dp_pads = [Point(-95.0, YT - 90.0), Point(20.0, YT - 90.0)]                 # clamp pads, reachable from the bottom edge
+dp_outer = sbox(DX0, DY0, DX1, DY1).buffer(-4).buffer(4)
+_solid = [dp_outer.difference(dp_outer.buffer(-DP["frame"]))]
+_solid += [c.buffer(dp_bossR[k], resolution=48) for k, (c, r) in dp_bore.items()]
+_solid += [p.buffer(DP["pad_r"], resolution=48) for p in dp_pads]
+for k, (c, r) in dp_bore.items():                                          # ribs through every bore, both ways
+    _solid += [LineString([(DX0, c.y), (DX1, c.y)]).buffer(DP["rib"] / 2, cap_style=2),
+               LineString([(c.x, DY0), (c.x, DY1)]).buffer(DP["rib"] / 2, cap_style=2)]
+for p in dp_pads:
+    _solid += [LineString([(DX0, p.y), (DX1, p.y)]).buffer(DP["rib"] / 2, cap_style=2),
+               LineString([(p.x, DY0), (p.x, DY1)]).buffer(DP["rib"] / 2, cap_style=2)]
+dp_tabs = {}                                                               # flat tabs for the debossed size labels
+for k, (c, r) in dp_bore.items():
+    for dx, dy in [(0, -1), (0, 1), (1, 0), (-1, 0)]:
+        off = dp_bossR[k] + 3.0
+        cx, cy = c.x + dx * (off + (8 if dx else 0)), c.y + dy * off
+        tab = sbox(cx - 11, cy - 4.5, cx + 11, cy + 4.5)
+        if dp_outer.buffer(-2).contains(tab) and all(tab.distance(c2) > r2 + 3 for k2, (c2, r2) in dp_bore.items()) \
+           and all(tab.distance(p) > DP["pad_r"] + 1 for p in dp_pads):
+            dp_tabs[k] = (cx, cy, tab); break
+    assert k in dp_tabs, f"no room for the {k} label"
+_solid += [t[2] for t in dp_tabs.values()]
+_solid = _uu(_solid).intersection(dp_outer)
+_win = dp_outer.difference(_solid)
+_wins = [w for w in getattr(_win, "geoms", [_win]) if w.area > 150 and not w.buffer(-3).is_empty]
+dp2d = dp_outer.difference(_uu([w.buffer(-0.01) for w in _wins]) if _wins else Point(9e9, 9e9).buffer(1))
+for k, (c, r) in dp_bore.items():
+    assert dp2d.contains(c.buffer(r + DP["wall"] - 0.5)), f"{k} boss not solid"
+    for p in dp_pads: assert p.distance(c) > DP["pad_r"] + r + 3, f"pad too close to {k}"
+for p in dp_pads: assert dp2d.contains(p.buffer(DP["pad_r"] - 0.5))
+DP_SIZE = [round(DX1 - DX0), round(DY1 - DY0), round(DP["t"] + DP["lip"])]
+assert DP_SIZE[0] <= 250 and DP_SIZE[1] <= 210, DP_SIZE
 
 # ------------------------------------------------------------------ PDF helpers
 MM = 1 / 25.4
@@ -150,12 +197,12 @@ def side_template(pdf, mirror):
 # ------------------------------------------------------------------ page: overview + sequence
 STEPS = [
     "1  Square the axle line around all four faces.",
-    "2  Tape template A on one face and B on the other; punch every centre.",
-    "3  Drill A, P, S1, S2 and M1-M4 square with the guide blocks,\n    halfway from each side so they meet in the middle.",
+    "2  Hook the drill plate's lip over the top on side A, V notches on\n    the axle line. Clamp it through the CLAMP pads; scrap board on side B.",
+    "3  Drill all eight holes straight through from side A with 6″ bits,\n    each the size stamped by its bore (5/8″ A, 1/2″ P M1-M4, 5/16″ S1 S2).",
     "4  Tape the router template to face A and pin it with 1/2″ dowels\n    through M1-M4. Rout the pocket 5/16″ deep in two passes with\n    a 1/2″ top-bearing pattern bit.",
     "5  Turn the template over, pin it to the other face the same way,\n    rout the second pocket.",
-    "6  Tap a 5/8″ dowel into A flush with each pocket floor and drill\n    R (1-3/8″ Forstner, 3/8″ deep) on its centre. Knock it out.",
-    "7  Screw eye in the bottom centreline. L at assembly.",
+    "6  Screw eye in the bottom centreline. L at assembly.",
+    "   No drill plate? Tape the side templates on, punch the centres\n    and drill halfway from each side so the holes meet.",
 ]
 def overview(pdf):
     fig = page(11, 8.5)
@@ -202,8 +249,8 @@ def overview(pdf):
 # ------------------------------------------------------------------ page: jigs
 def jig_page(pdf):
     fig = page(11, 8.5)
-    header(fig, "Jigs  |  pocket router template and drill guide blocks (3D print, PETG or PLA)",
-           f"jig_pocket_router_template.stl ({TPL_SIZE[0]} × {TPL_SIZE[1]} × {TPL_SIZE[2]} mm: needs a 250 × 210 mm bed) and jig_drill_guides.stl.")
+    header(fig, "Jigs  |  pocket router template and one-piece drill plate (3D print, PETG or ASA)",
+           f"jig_pocket_router_template.stl ({TPL_SIZE[0]} × {TPL_SIZE[1]} × {TPL_SIZE[2]} mm) and jig_drill_plate.stl ({DP_SIZE[0]} × {DP_SIZE[1]} × {DP_SIZE[2]} mm). Both need a 250 × 210 mm bed.")
     ax = mm_axes(fig, 12, 84, 130, 112, (TX0 - 5, TX0 - 5 + 260), (TY0 - 14, TY0 - 14 + 224), scale=0.5)
     ax.add_patch(gpatch(tpl, 1, fc="#e6eef7", ec=INK, lw=0.8))
     for m in (M1, M2, M3, M4):
@@ -214,14 +261,16 @@ def jig_page(pdf):
     ax.text((TX0 + TX1) / 2, TY1 + 6, "POCKET ROUTER TEMPLATE, face A side up (half scale)", ha="center", fontsize=7.5, weight="bold")
     ax.text(PX0 + 20, YB + 40, "window =\nthe pocket", fontsize=6.5, ha="center")
     ax.text(TX0, TY0 - 9, "red ticks: stock top and bottom edges, and the axle line", fontsize=6, color=RED)
-    bx = fig.add_axes([0.62, 0.55, 0.33, 0.28]); bx.axis("off"); bx.set_xlim(0, 150); bx.set_ylim(-10, 60); bx.set_aspect("equal")
-    for i, (d, lab) in enumerate([(15.875, "5/8″"), (12.7, "1/2″"), (7.94, "5/16″")]):
-        x = 10 + i * 48
-        bx.add_patch(Rectangle((x, 0), 40, 40, fc="#e6eef7", ec=INK, lw=0.8)); bx.add_patch(Circle((x + 20, 20), d / 2, fc="white", ec=INK, lw=0.8))
-        for (px, py, dx, dy) in [(x + 20, 0, 0, 1), (x + 20, 40, 0, -1), (x, 20, 1, 0), (x + 40, 20, -1, 0)]:
-            bx.add_patch(MPoly([(px - 2 * dy, py - 2 * dx), (px + 2 * dy, py + 2 * dx), (px + 3 * dx, py + 3 * dy)], fc=RED))
-        bx.text(x + 20, 44, lab, ha="center", fontsize=7, weight="bold")
-    bx.text(10, 54, "DRILL GUIDE BLOCKS, top view (40 × 40 × 50 mm)", fontsize=7.5, weight="bold")
+    bx = mm_axes(fig, 150, 84, 130, 75, (DX0 - 5, DX0 - 5 + 260), (DY0 - 12, DY0 - 12 + 150), scale=0.5)
+    bx.add_patch(gpatch(dp2d, 1, fc="#e6eef7", ec=INK, lw=0.6))
+    bx.add_patch(Rectangle((DX0, YT), DX1 - DX0, DP["lip_t"], fc="#c9d8ea", ec=INK, lw=0.5))
+    for k, (c, r) in dp_bore.items():
+        bx.add_patch(Circle((c.x, c.y), r, fc="white", ec=INK, lw=0.5))
+        tx, ty, _ = dp_tabs[k]; bx.text(tx, ty, f"{k} {dict((h[0], h[4]) for h in H)[k]}", fontsize=4.2, ha="center", va="center")
+    for p in dp_pads: bx.text(p.x, p.y, "CLAMP", fontsize=5, ha="center", va="center", weight="bold")
+    bx.plot([0, 0], [DY1 - 4, DY1 + 3], color=RED, lw=1.2); bx.plot([0, 0], [DY0 - 3, DY0 + 4], color=RED, lw=1.2)
+    bx.text((DX0 + DX1) / 2, DY1 + 6, "ONE-PIECE DRILL PLATE, side A view (half scale)", ha="center", fontsize=7.5, weight="bold")
+    bx.text(DX0, DY0 - 9, "darker strip: lip that hooks over the stock's top face; red ticks: V notches on the axle line", fontsize=6, color=RED)
     notes = [
         "Pocket router template",
         "• Drill the four mount holes M1-M4 first. Stick the template on with double-sided carpet tape and push a 1-1/2″ length of 1/2″ dowel",
@@ -230,9 +279,10 @@ def jig_page(pdf):
         "   router base) and rout in two passes, clockwise round the window. The pocket runs out through the top and bottom edges: that is intended.",
         "• For the other face, turn the template over (B side up) and pin it the same way. The same template makes both mirror-image pockets.",
         "• Small printer? Glue the 1:1 side template to 1/2″ MDF, jigsaw the window just inside the pocket line, file to the line, and use that.",
-        "Drill guide blocks",
-        "• Run the matching bit through the block once to clean the printed bore. Set the block on a punch mark (line the red notches up with the",
-        "   crosshair lines) and drill through the block. 50 mm of guide keeps a hand drill square through 3-3/4″. Drill halfway from each side.",
+        "One-piece drill plate (all eight through holes)",
+        "• Square the axle line round the stock. Hook the lip over the top face, set both V notches on the line, and clamp the two CLAMP pads from",
+        "   the bottom edge with a scrap backer on the far face. Run each bit through its bore by hand once first: printed holes come out a hair small.",
+        "• Each bore is a 25 mm guide. Drill straight through from side A with 6″ bits (5/16″, 1/2″, 5/8″); clear chips every 25 mm or so. Plate stays on.",
     ]
     y = 0.36
     for n_ in notes:
@@ -246,6 +296,8 @@ for old in ["jig_mortise_router_template.scad", "jig_mortise_router_template.stl
 pdf_path = os.path.join(OUT, "stock_templates_print_at_100pct.pdf")
 with PdfPages(pdf_path) as pdf:
     overview(pdf); side_template(pdf, False); side_template(pdf, True); jig_page(pdf)
+for old in ["jig_drill_guides.scad", "jig_drill_guides.stl"]:
+    if os.path.exists(os.path.join(OUT, old)): os.remove(os.path.join(OUT, old))
 
 # ------------------------------------------------------------------ OpenSCAD jigs
 def scad_pts(ring):
@@ -270,25 +322,44 @@ difference() {{
   translate([{(TX0 + PX0) / 2 - 4:.2f}, {TY1 - 9:.2f}, -0.2]) mirror([1, 0, 0]) linear_extrude(1) text("B", size = 7, halign = "center", valign = "center");
 }}
 """
-guides = """// Drill guide blocks: 5/8", 1/2", 5/16". Bore axis vertical; run the bit through once to clean the bore.
+def scad_poly(g):
+    rings = [g.exterior] + list(g.interiors); pts, paths, n = [], [], 0
+    for rg in rings:
+        c = list(rg.coords)[:-1]; pts += c; paths.append(list(range(n, n + len(c)))); n += len(c)
+    return "polygon(points=[" + ",".join(f"[{x:.2f},{y:.2f}]" for x, y in pts) + "], paths=" + str(paths) + ")"
+_lab = dict((h[0], h[4].replace("″", "")) for h in H)
+plate_scad = f"""// One-piece drill plate for the catch's eight through holes (A, P, S1, S2, M1-M4).
+// Modelled as seen from side A: X along the stock toward the prod (0 = axle line), Y up (y = {YT:.2f} is the stock's top face),
+// Z out of the face (z = 0 lies on the wood). The lip hooks over the top face; each bore is a {DP['t']:.0f} mm drill guide.
+// Printed outer face down, lip up: no supports. 4+ walls, 20% infill. Run each bit through its bore by hand once before use.
 $fn = 96;
-module guide(d, lab) {
-  difference() {
-    cube([40, 40, 50]);
-    translate([20, 20, -1]) cylinder(d = d + 0.3, h = 52);
-    for (p = [[20, 0], [20, 40], [0, 20], [40, 20]]) translate([p[0], p[1], -1]) rotate([0, 0, 45]) translate([-2, -2, 0]) cube([4, 4, 52]);
-    translate([20, 31, 49.2]) linear_extrude(1) text(lab, size = 5, halign = "center", valign = "center");
-  }
-}
-guide(15.875, "5/8"); translate([48, 0, 0]) guide(12.7, "1/2"); translate([96, 0, 0]) guide(7.94, "5/16");
+t = {DP['t']}; lip = {DP['lip']}; lip_t = {DP['lip_t']};
+rotate([180, 0, 0]) translate([0, 0, -t]) difference() {{
+  union() {{
+    linear_extrude(t) {scad_poly(dp2d)};
+    translate([{DX0 + 4:.2f}, {YT:.2f}, -lip]) cube([{DX1 - DX0 - 8:.2f}, lip_t, lip + 0.01]);   // lip over the top face
+  }}
+""" + "".join(f"""  translate([{c.x:.2f}, {c.y:.2f}, -1]) cylinder(r = {r:.3f}, h = t + 2);
+  translate([{c.x:.2f}, {c.y:.2f}, t - 1.2]) cylinder(r1 = {r:.3f}, r2 = {r + 1.4:.3f}, h = 1.21);
+  translate([{dp_tabs[k][0]:.2f}, {dp_tabs[k][1]:.2f}, t - 0.8]) linear_extrude(1) text("{k} {_lab[k]}", size = 4.2, halign = "center", valign = "center");
+""" for k, (c, r) in dp_bore.items()) + f"""  translate([{dp_pads[0].x:.2f}, {dp_pads[0].y + 4:.2f}, t - 0.8]) linear_extrude(1) text("CLAMP", size = 5.5, halign = "center", valign = "center");
+  translate([{dp_pads[0].x:.2f}, {dp_pads[0].y - 5:.2f}, t - 0.8]) linear_extrude(1) text("SIDE A", size = 4.5, halign = "center", valign = "center");
+  translate([{dp_pads[1].x:.2f}, {dp_pads[1].y + 4:.2f}, t - 0.8]) linear_extrude(1) text("CLAMP", size = 5.5, halign = "center", valign = "center");
+  translate([{dp_pads[1].x:.2f}, {dp_pads[1].y - 5:.2f}, t - 0.8]) linear_extrude(1) text("PROD >", size = 4.5, halign = "center", valign = "center");
+  // V notches on the axle line: lip edge and bottom edge
+  translate([0, {YT - 1:.2f}, -lip]) rotate([0, 45, 0]) translate([-3, 0, -3]) cube([6, lip_t + 2, 6]);
+  translate([0, {DY0:.2f}, -1]) rotate([0, 0, 45]) translate([-3, -3, 0]) cube([6, 6, t + 2]);
+  // relief along the inside corner, so the stock's eased edge never holds the plate off
+  translate([{DX0 - 1:.2f}, {YT:.2f}, 0]) rotate([0, 90, 0]) cylinder(r = 1.6, h = {DX1 - DX0 + 2:.2f}, $fn = 24);
+}}
 """
 res = {}
-for name, src in [("jig_pocket_router_template", template_scad), ("jig_drill_guides", guides)]:
+for name, src in [("jig_pocket_router_template", template_scad), ("jig_drill_plate", plate_scad)]:
     scad = os.path.join(OUT, name + ".scad"); open(scad, "w").write(src)
     r = subprocess.run(["openscad", "-o", os.path.join(OUT, name + ".stl"), scad], capture_output=True, text=True)
     res[name] = r.returncode == 0 and "Volumes" in r.stderr and "WARNING" not in r.stderr
     if not res[name]: print(r.stderr[-800:])
-print("openscad", res, "template", TPL_SIZE)
+print("openscad", res, "template", TPL_SIZE, "drill plate", DP_SIZE, {k: v[:2] for k, v in dp_tabs.items()})
 
 # ------------------------------------------------------------------ web SVG overview (uses the page's .cuts classes)
 def svg_overview():
@@ -341,5 +412,5 @@ def svg_overview():
 
 json.dump({"svg": svg_overview(), "table": table, "pocket": {"l": frac(PK_L), "l_mm": round(PK_L, 1), "behind": frac(-PX0), "ahead": frac(PX1),
            "top": [frac(-TOPCUT[0]), frac(TOPCUT[2])], "bot": [frac(-BOTCUT[0]), frac(-BOTCUT[2])], "depth": frac(pocket_d)},
-           "eye_ahead": frac(ret_eye[0]), "template_mm": TPL_SIZE}, open(os.path.join(OUT, "stock_cuts.json"), "w"))
+           "eye_ahead": frac(ret_eye[0]), "template_mm": TPL_SIZE, "drill_plate_mm": DP_SIZE}, open(os.path.join(OUT, "stock_cuts.json"), "w"))
 print("ok", pdf_path)

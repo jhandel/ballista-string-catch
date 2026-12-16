@@ -369,19 +369,19 @@ code{font-size:14px;overflow-wrap:anywhere}
 <ul class="dl">
 <li><a href="files/stock_templates_print_at_100pct.pdf" target="_blank" rel="noopener">Printable templates (PDF, 4 pages)</a></li>
 <li><a href="files/jig_pocket_router_template.stl" target="_blank" rel="noopener">Pocket router template (STL)</a></li>
-<li><a href="files/jig_drill_guides.stl" target="_blank" rel="noopener">Drill guide blocks (STL)</a></li>
+<li><a href="files/jig_drill_plate.stl" target="_blank" rel="noopener">One-piece drill plate (STL)</a></li>
 </ul>
 <p class="note" id="dlnote" role="status" aria-live="polite"></p>
 <ul style="margin-top:14px">
 <li><b>Printable templates:</b> an overview page, side templates A and B (mirror images, one per face) and a jig page, at full size on US Letter. Print at 100% ("Actual size") and check the 100 mm and 4″ bars before you trust them; the stock's top and bottom edge lines on the side templates are exactly 5½″ apart.</li>
 <li><b>Pocket router template:</b> a 3D-printed plate (/*SADDLE*/ mm, needs a 250 × 210 mm bed) whose window is the pocket. It locates on ½″ dowels pushed through the four mount-bolt holes and holds with double-sided carpet tape. Turn it over for the other face: the same template cuts both mirror-image pockets. Use a ½″ top-bearing pattern bit. On a smaller printer, glue the paper side template to ½″ MDF, jigsaw the window just inside the line and file to it.</li>
-<li><b>Drill guide blocks:</b> 40 × 40 × 50 mm blocks with ⅝″, ½″ and 5/16″ bores. They keep a hand drill square over 3¾″ of wood. Run the bit through once to clean the printed bore.</li>
+<li><b>One-piece drill plate:</b> a printed plate (/*DPLATE*/ mm, needs a 250 × 210 mm bed) with all eight through holes, each a 25 mm-long guide bore labelled with its bit size. A lip along its top edge hooks over the stock's top face, so the height is set by the stock itself; V notches at the top and bottom sit on the axle line. Two solid CLAMP pads near the bottom edge take a pair of bar clamps from below. It prints outer face down with the lip up, so it needs no supports: PETG or ASA, 4 or more walls, 20% infill. Run each bit through its bore by hand once first, because printed holes come out a hair small.</li>
 </ul>
 <h3>Order of work</h3>
 <ol class="steps">
 <li><b>Mark</b>Square the axle line around all four faces of the stock.</li>
-<li><b>Template</b>Tape side template A to one face and B to the other, edge lines on the stock's edges and axle lines on your line. Punch every centre.</li>
-<li><b>Drill</b>Drill A, P, S1, S2 and M1–M4 square with the guide blocks, halfway from each side so they meet in the middle.</li>
+<li><b>Clamp the plate</b>Hook the drill plate's lip over the top of the stock on side A, set both V notches on the axle line, and clamp it through the two CLAMP pads from the bottom edge. Clamp a scrap board on side B behind the holes to stop tear-out.</li>
+<li><b>Drill</b>Drill all eight holes straight through from side A, each with the bit stamped beside its bore: ⅝″ for A, ½″ for P and M1–M4, 5⁄16″ for S1 and S2. Each needs 4¾″ of bit past the chuck, so use 6″ bits; a standard ½″ bit is already 6″. Back the bit out to clear chips every inch or so. If a bolt is tight later, run the same bit back through from side B.</li>
 <li><b>Rout face A</b>Tape the router template on and pin it with ½″ dowels through M1–M4. Set the cutter 5⁄16″ below the template and rout in two passes, clockwise round the window.</li>
 <li><b>Rout face B</b>Turn the template over, pin it to the other face the same way, and rout the second pocket.</li>
 <li><b>Finish</b>Pilot and fit the screw eye underneath. Leave L for assembly.</li>
@@ -412,7 +412,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 </div>
 <h3 style="margin-top:26px">Checked in the model</h3>
 <div class="chk" id="chk"></div>
-<p class="note" style="margin-top:12px">Files: <code>steel_claw_plate_eighth_inch_x4.dxf</code>, <code>steel_sear_trigger_plate_eighth_inch_x4.dxf</code>, <code>steel_frame_plate_eighth_inch_x4.dxf</code>, <code>jig_pocket_router_template.stl</code>, <code>jig_drill_guides.stl</code>, with the generator <code>catch_gen.py</code>.</p>
+<p class="note" style="margin-top:12px">Files: <code>steel_claw_plate_eighth_inch_x4.dxf</code>, <code>steel_sear_trigger_plate_eighth_inch_x4.dxf</code>, <code>steel_frame_plate_eighth_inch_x4.dxf</code>, <code>jig_pocket_router_template.stl</code>, <code>jig_drill_plate.stl</code>, with the generator <code>catch_gen.py</code>.</p>
 </div>
 </section>
 
