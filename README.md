@@ -31,7 +31,7 @@ The catch is two mirror-image halves, one on each side of the stock. Each half i
 5. **Load and move.** Lay the bolt on the stock against the rope. The claws are pinned to the frame, so the trigger does nothing even if it is knocked.
 6. **Pull the pin on command.** Lanyard slack, crew clear.
 7. **Fire.** Pull the lanyard to the rear. After a short take-up both sears break at 12° and the claws flip open 55° against the rear stops.
-8. **Reset.** Nothing to do. A torsion spring holds each claw open, and the return spring under the stock pulls the crossbar forward so both sears ride the claws, ready to drop in on the next draw.
+8. **Reset.** Nothing to do. The return spring under the stock pulls the crossbar forward so both sears ride the claws, ready to drop in on the next draw. The lobe each sear rides on is a gentle spiral (it falls 4.5 mm toward its open end), so that same push turns the claw open and holds it there. There is no claw spring.
 
 Removing the sear would make the lanyard pull against the full claw load, around 500 lbf. An off-the-shelf release hook would lose self-latching and sit exactly where the bolt has to touch the rope.
 
@@ -68,24 +68,23 @@ Every part the string load passes through is flat steel cut from ⅛″ sheet an
 | 3 | Claw layer, ⅛″ 4130; mild steel is fine for a prototype ([DXF](docs/files/steel_claw_plate_eighth_inch_x4.dxf)) | 4 |
 | 4 | Sear and trigger-arm layer, ⅛″ 4130 ([DXF](docs/files/steel_sear_trigger_plate_eighth_inch_x4.dxf)) | 4 |
 | 5 | Roll pin, ³⁄₁₆″ × ¼″ (2 per claw, 3 per sear) | 10 |
-| 6 | Torsion spring, ¾″ ID, 0.047″ music wire, about 6 coils, straight legs; one left-hand, one right-hand | 2 |
-| 7 | Thrust washer, 1⁄32″ nylon or brass: ⅝″ ID and ½″ ID | 2 + 2 |
-| 8 | Stop spacer, ½″ OD × 5⁄16″ steel | 4 |
-| 9 | Claw axle, ⅝″-11 × 5½″ Grade 8 | 1 |
-| 10 | Sear pivot, ½″-13 × 5½″ Grade 8 | 1 |
-| 11 | Mount bolt, ½″-13 × 5½″ Grade 5, large washers | 4 |
-| 12 | Stop bolt, 5/16″-18 × 5″ | 2 |
-| 13 | Crossbar bolt, 5/16″-18 × 4½″ | 1 |
-| 14 | Crossbar tube, ½″ OD × 81 mm (3³⁄₁₆″) | 1 |
-| 15 | Claw-lock ball-lock pin, ⅜″, at least 4¼″ grip (4½″ is common), red flag | 1 |
-| 16 | Nyloc nut, plus a washer at each end of each bolt | 9 |
-| 17 | Trigger-return spring: extension, ~6″ over hooks, ½″ OD, ~1.2 lbf at 6½″, under 3 lbf at 8⅜″ | 1 |
-| 18 | ¼″ screw eye | 1 |
-| 19 | Lanyard | 1 |
+| 6 | Thrust washer, about 1⁄32″ steel shim: ⅝″ ID and ½″ ID | 2 + 2 |
+| 7 | Stop spacer, ½″ OD × 5⁄16″ steel | 4 |
+| 8 | Claw axle, ⅝″-11 × 5½″ Grade 8 | 1 |
+| 9 | Sear pivot, ½″-13 × 5½″ Grade 8 | 1 |
+| 10 | Mount bolt, ½″-13 × 5½″ Grade 5, large washers | 4 |
+| 11 | Stop bolt, 5/16″-18 × 5″ | 2 |
+| 12 | Crossbar bolt, 5/16″-18 × 4½″ | 1 |
+| 13 | Crossbar tube, ½″ OD × 81 mm (3³⁄₁₆″) | 1 |
+| 14 | Claw-lock ball-lock pin, ⅜″, at least 4¼″ grip (4½″ is common), red flag | 1 |
+| 15 | Nyloc nut, plus a washer at each end of each bolt | 9 |
+| 16 | Trigger-return spring: extension, ~6″ over hooks, ½″ OD, ~1.2 lbf at 6½″, under 3 lbf at 8⅜″ | 1 |
+| 17 | ¼″ screw eye | 1 |
+| 18 | Lanyard | 1 |
 
 Cut each DXF (millimetres) **four times**: two layers for each side.
 
-**Buying everything:** [BOM.md](BOM.md) has an Amazon listing for every bought part and for the less common tools, with quantities, fallbacks, the four parts that need a small job before assembly (cut, wind or move a hole), and where to order the steel plates ([bom.csv](bom.csv) for a spreadsheet). The same list is on the [web page](https://jhandel.github.io/ballista-string-catch/#bom).
+**Buying everything:** [BOM.md](BOM.md) has an Amazon listing for every bought part and for the less common tools, with quantities, fallbacks, the three parts that need a small job before assembly (cut or move a hole), whether Home Depot or Lowe's carries each one, and sheet sizes and laser notes for the steel plates ([bom.csv](bom.csv) for a spreadsheet). The same list is on the [web page](https://jhandel.github.io/ballista-string-catch/#bom).
 
 ## Files
 
@@ -125,7 +124,6 @@ All dimensions are measured from the **axle line** and from the top of the stock
 | M1 / M2, mount bolts | 1/2″ | ahead 2 13/16″ (71.8 mm) | 1 1/32″ / 3 25/32″ |
 | M3 / M4, mount bolts | 1/2″ | behind 5 13/32″ (137.2 mm) | 1 1/32″ / 3 25/32″ |
 | L, claw-lock pin (at assembly) | 3/8″ | behind 1″ (25.6 mm) | 19/32″ (15.2 mm) |
-| R, spring recess | 1-3/8″ Forstner, ⅜″ deep | on the line | 13/32″ (10.7 mm) |
 
 The screw eye goes in the bottom face on the centreline, 3 25/32″ ahead of the axle line (5/32″ pilot).
 
@@ -136,24 +134,21 @@ Order of work:
 3. **Drill** A, P, S1, S2 and M1–M4 with the guide blocks, halfway from each side.
 4. **Rout face A.** Pin the router template with ½″ dowels through M1–M4 and add carpet tape. Use a ½″ top-bearing pattern bit 5⁄16″ deep, in two passes, clockwise round the window.
 5. **Rout face B.** Flip the template and repeat on the other face.
-6. **Recess.** Tap a ⅝″ dowel into A, trim it flush, and drill R on its centre. Do both faces.
-7. **Finish.** Pilot and fit the screw eye. Leave L for assembly.
+6. **Finish.** Pilot and fit the screw eye. Leave L for assembly.
 
 Clamp scrap blocks where the pocket runs out through the top and bottom edges to stop tear-out.
 
 ### Assembly
 
 - **Build each side, in order:**
-  1. Torsion spring into its recess.
-  2. Claw onto the axle.
-  3. Sear onto its pivot, with its arm down through the pocket.
-  4. A 1⁄32″ washer on each.
-  5. The stop spacers.
-  6. The frame plate.
+  1. Claw onto the axle.
+  2. Sear onto its pivot, with its arm down through the pocket.
+  3. A 1⁄32″ washer on each.
+  4. The stop spacers.
+  5. The frame plate.
 
   Then bolt the crossbar through the bottoms of both arms, with its tube between them.
-- **Torsion spring:** put the claw at full open with one leg in its small hole. Wind the other leg about 100° in the closing direction and drill a ⅛″ hole where it lands. The left and right springs are opposite hands.
-- **Return spring:** run it from the middle of the crossbar tube to the screw eye, with the eye about ⅝″ below the wood. If you use the 6½″ stock spring from the [BOM](BOM.md), drill the screw-eye pilot ¾″ further forward than the template, 4 17/32″ ahead of the axle line.
+- **Return spring:** run it from the middle of the crossbar tube to the screw eye, with the eye about ⅝″ below the wood. It also opens the claws after each shot: with the lanyard slack, turn a claw part-way shut by hand and let go, and it should swing back open. If you use the 6½″ stock spring from the [BOM](BOM.md), drill the screw-eye pilot ¾″ further forward than the template, 4 17/32″ ahead of the axle line.
 - **Tighten everything.** The moving plates float in their pockets with about 1⁄32″ to spare. If a claw binds, that pocket is shallow: shim the frame plate or take a light pass off the floor.
 - **Lubricate:** moly paste on the claw faces, sear noses and both pivots.
 

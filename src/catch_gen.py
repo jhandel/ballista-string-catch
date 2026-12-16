@@ -38,6 +38,8 @@ face_ang   = -115.0      # where the engagement face sits on the claw (deg)
 face_r     = 50.0
 bias       = 3.0         # sear "hook" angle, deg (load pulls sear INTO engagement)
 lobe_start = -50.0
+lobe_fall  = 4.5         # the sear lobe spirals in by this much toward its open end, so the return spring
+lobe_fall_from = -110.0  # (through the sear) turns a fired claw OPEN: this replaces a claw torsion spring
 notch_end  = -150.0
 open_angle = 55.0        # claw rotation from latched to fully open
 overtravel = 4.0         # claw may over-rotate this far past latch while cranking
@@ -66,8 +68,6 @@ z_floor    = z_face - pocket_d           # pocket floor
 z_c        = z_floor + (pocket_d - t - washer) + t / 2   # centre plane of each claw / sear pair
 gap        = round(2 * (z_c - t / 2), 1)  # clear space between the left and right claws (bolt + draw hook run here)
 r_bit      = IN / 4                      # 1/2" top-bearing pattern bit
-recess_d   = 1.375 * IN                  # Forstner recess around the axle for the claw's torsion spring
-recess_dp  = 3 / 8 * IN                  # its depth below the pocket floor
 
 def P2(a_deg, r):
     a = math.radians(a_deg)
@@ -118,7 +118,10 @@ front = Polygon([(throat_w / 2, 15), (front_x, 15), (front_x, front_tip - 3), (f
 rear = Polygon([(-throat_w / 2, 15), (-throat_w / 2, rear_tip), (-19, rear_tip),
                 (-27, rear_tip - 10), (-27, 15)])
 throat = unary_union([box(-throat_w / 2, h, throat_w / 2, 200), circ((0, h), throat_w / 2)])
-lobe = sector(lobe_start, face_ang - 15, r_lobe, 120).intersection(claw_side)
+def lobe_r(p):            # lobe radius at claw angle p: full radius by the face, falling toward lobe_start
+    return r_lobe - lobe_fall * max(0.0, p - lobe_fall_from) / (lobe_start - lobe_fall_from)
+_la = [face_ang - 15 + (lobe_start - face_ang + 15) * i / 160 for i in range(161)]
+lobe = Polygon([(0, 0)] + [P2(p, lobe_r(p)) for p in _la]).intersection(claw_side)
 floor = sector(face_ang + 5, notch_end, r_floor, 60)
 taper = Polygon([(0, 0), P2(notch_end, r_floor), P2(notch_end - 15, r_disc)])
 claw_outline = unary_union([disc, front, rear, lobe, floor, taper]).difference(throat)
@@ -131,11 +134,9 @@ claw_holes = {
     "pin_1":     (P2(-30, 30), 4.7),         # 3/16" x 1/4" roll pin: holds the two 1/8" layers together, flush both faces
     "pin_2":     (P2(-125, 30), 4.7),
     "claw_lock": (P2(-170, 26), 8.0),        # cut undersize, ream 3/8" through frame+claw+stock at assembly
-    "spring_leg": (P2(40, 14.5), 3.5),       # torsion-spring leg (spring sits in a recess in the pocket floor)
 }
 
 TIE1, TIE2 = claw_holes["pin_1"][0], claw_holes["pin_2"][0]
-LEG = claw_holes["spring_leg"][0]
 
 tangent = unit(tan_ang)
 E = P2(face_ang, face_r)
@@ -303,24 +304,6 @@ report["params"]["break_deg"] = next(b for b, x in pb if x == 0 and b > 0)
 check("release take-up small (crisp break)", min(x for _, x in pb) > -1.0,
       f"claw pushed back max {min(x for _, x in pb):.2f} deg, breaks at {report['params']['break_deg']} deg sear")
 
-# ------------------------------------------------------------------ claw spring: torsion spring around the axle
-# Sits in a 1-3/8" Forstner recess in the pocket floor. One leg in a 1/8" hole in the wood, the other in the
-# claw's spring_leg hole. Wound so it always turns the claw OPEN (CW). Left and right are opposite hands.
-tor_open, tor_k = 120.0, 1.2          # N*mm at full open, N*mm per degree
-tor_wire, tor_coils = 1.2, 6           # music wire, coils (model spring for the check)
-def tor(a):
-    return tor_open + tor_k * (open_angle - a)
-tor_D = 19.05 + tor_wire               # 3/4" ID
-wind = (tor(-overtravel)) / tor_k      # degrees wound from free at the tightest point
-id_min = tor_D * tor_coils / (tor_coils + wind / 360) - tor_wire
-sig = 32 * tor(-overtravel) / (math.pi * tor_wire ** 3) * 1.08
-check("claw torsion spring: turns claw open everywhere, coils clear the 5/8\" axle, stress OK",
-      tor(open_angle) > 80 and id_min > axle_d * 1.06 and sig < 1400,
-      f"{tor(open_angle):.0f}-{tor(-overtravel):.0f} N*mm, wound ID {id_min:.1f} mm, {sig:.0f} MPa")
-leg_r = math.hypot(*LEG)
-check("spring leg reaches the claw inside the recess", leg_r + tor_wire < recess_d / 2 - 0.4 and leg_r - 1.75 > tor_D / 2,
-      f"leg at r {leg_r:.1f}, coil r {tor_D / 2:.1f}, recess r {recess_d / 2:.1f}")
-
 # rope must hit the TRIP finger first when cranked into an open claw (closing torque)
 co = rot_claw(claw_outline, open_angle)
 x = 150.0
@@ -362,16 +345,16 @@ for a in range(15, int(open_angle) + 1, 10):
     bi = rd[a] - 0.4
     dOa = (ovl(a + 0.2, bi) - ovl(a - 0.2, bi)) / 0.4; dOb = (ovl(a, bi + 0.2) - ovl(a, bi - 0.2)) / 0.4
     M_in = ret_state(rd[a])[3] / 2                 # each sear gets half the return-spring moment
-    push.append((a, M_in * dOa / dOb, tor(a)))
-check("fired claw stays open (sear on round lobe, no closing push)", all(q[1] > -0.25 * q[2] for q in push),
-      f"worst {min(q[1] for q in push):.0f} vs torsion spring {min(q[2] for q in push):.0f} N*mm")
+    push.append((a, M_in * dOa / dOb))
+check("fired claw pushed open by the sear on the spiral lobe (no claw spring needed)", all(q[1] > 50 for q in push),
+      f"{min(q[1] for q in push):.0f}-{max(q[1] for q in push):.0f} N*mm opening torque")
 rl = [ret_state(b)[1] for b in (-1.7, 17)]
 report["params"]["return_spring"] = {"eye": [round(ret_eye[0], 1), round(ret_eye[1], 1)], "pin": [round(ret_pin[0], 1), round(ret_pin[1], 1)],
     "length_mm": [round(rl[0]), round(rl[1])], "force_lbf": [round(ret_force(rl[0]) / 4.448, 1), round(ret_force(rl[1]) / 4.448, 1)],
     "sear_moment_latched_Nm": round(ret_state(0)[3] / 1000, 2),
     "adds_to_lanyard_lbf": round(ret_state(report["params"]["break_deg"])[3] / L_arm / 4.448, 1)}
-report["params"]["torsion_spring"] = {"open_inlbf": round(tor(open_angle) / 113, 2), "latched_inlbf": round(tor(0) / 113, 2),
-    "wire_in": round(tor_wire / IN, 3), "coils": tor_coils, "id_in": 0.75, "preload_deg_at_open": round(tor(open_angle) / tor_k)}
+report["params"]["claw_open_push"] = {"min_inlbf": round(min(q[1] for q in push) / 113, 2), "max_inlbf": round(max(q[1] for q in push) / 113, 2),
+    "lobe_fall_mm": lobe_fall}
 
 # ------------------------------------------------------------------ envelopes: bolt, hook, rope, pocket, wood
 hook_w = 2.0 * IN
@@ -390,9 +373,7 @@ check("mount bolts in solid wood (>= 10 mm from the pocket, inside the stock)",
       f"min {min(pocket.distance(Point(m)) - 6.6 for m in (M1, M2, M3, M4)):.1f} mm of wood")
 check("stop sleeves sit inside the pocket", pocket.contains(tubes_claw_plane))
 check("claw-lock pin clear of the sear sweep", sear_sweep.distance(circ(CL, 4.8)) > 1.0, f"{sear_sweep.distance(circ(CL, 4.8)):.1f} mm")
-check("spring recess clear of claw-lock and stop holes",
-      circ((0, 0), recess_d / 2).distance(unary_union([circ(CL, 4.8), circ(S1, 4.2), circ(S2, 4.2)])) > 3.0)
-check("wood left behind the pocket", board_t - pocket_d - recess_dp >= 15, f"{board_t - pocket_d - recess_dp:.1f} mm under the recess, {board_t - pocket_d:.1f} mm under the pocket")
+check("wood left behind the pocket", board_t - pocket_d >= 15, f"{board_t - pocket_d:.1f} mm under the pocket")
 report["params"]["arm_below_stock_mm"] = round(y_bot - sweep.bounds[1], 1)
 
 # ------------------------------------------------------------------ forces

@@ -115,11 +115,8 @@ def stock():
     out.append(f'<path d="{path(proj(opening, ZS))}" fill="#8c6a3c" stroke="none"/>')                 # pocket walls
     flo = proj(opening, z_floor).intersection(proj(opening, ZS))
     out.append(f'<path d="{path(flo)}" fill="#c9a56b" stroke="#7a5a2e" stroke-width=".35"/>')          # pocket floor
-    rec = Point(0, 0).buffer(recess_d / 2, resolution=32)
-    out.append(f'<path d="{path(proj(rec, z_floor))}" fill="#a98654" stroke="#8a6a3a" stroke-width=".35"/>')
-    out.append(f'<path d="{path(proj(rec, z_floor - recess_dp).intersection(proj(rec, z_floor)))}" fill="#cdb07c"/>')
     for c, d in [((0, 0), 15.875), (SP, 12.7), (S1, 7.94), (S2, 7.94), (CL, 9.5)]:
-        out.append(f'<path d="{path(proj(Point(c).buffer(d / 2, resolution=24), z_floor - (recess_dp if c == (0, 0) else 0)))}" fill="#3b2f20"/>')
+        out.append(f'<path d="{path(proj(Point(c).buffer(d / 2, resolution=24), z_floor))}" fill="#3b2f20"/>')
     out.append(f'<path d="{path(f)}" fill="#ead5aa" stroke="#8a6a3a" stroke-width=".5" fill-rule="evenodd"/>')
     for m in (M1, M2, M3, M4):
         out.append(f'<path d="{path(proj(Point(m).buffer(6.35, resolution=24), ZS - 1.5))}" fill="#3b2f20"/>')
@@ -132,11 +129,6 @@ stock()
 def side_parts(s):
     o = 1 if s > 0 else -1
     k = lambda zz: (zz[0] + zz[1]) / 2 * 10
-    # torsion spring: helix round the axle, legs straight out
-    z0, z1 = zr("tor", s); R = tor_D / 2
-    pts = [(R * math.cos(a_ / 18 * math.pi), R * math.sin(a_ / 18 * math.pi), z0 + (z1 - z0) * a_ / (36 * tor_coils)) for a_ in range(36 * tor_coils + 1)]
-    pts = [(R + 3.5, 0, z0 - 4)] + [(R, 0, z0)] + pts + [(LEG[0], LEG[1], z1), (LEG[0], LEG[1], z1 + 4)]
-    polyline(k((z0, z1)), pts, "#2b3036", 1.3)
     # two layers of claw and sear, roll pins between
     for key in ("lay1", "lay2") if s > 0 else ("lay2", "lay1"):
         a_, b_ = zr(key, s)
@@ -210,20 +202,19 @@ PARTS = [
     (3, "Claw layer, ⅛″ steel", "4"),
     (4, "Sear and trigger-arm layer, ⅛″ steel", "4"),
     (5, "Roll pin, ³⁄₁₆″ × ¼″", "10"),
-    (6, "Torsion spring, ¾″ ID (one LH, one RH)", "2"),
-    (7, "Thrust washer, 1⁄32″: ⅝″ ID and ½″ ID", "2 + 2"),
-    (8, "Stop spacer, ½″ OD × 5⁄16″ steel", "4"),
-    (9, "Claw axle, ⅝″-11 × 5½″ Grade 8", "1"),
-    (10, "Sear pivot, ½″-13 × 5½″ Grade 8", "1"),
-    (11, "Mount bolt, ½″-13 × 5½″ Grade 5, large washers", "4"),
-    (12, "Stop bolt, 5/16″-18 × 5″", "2"),
-    (13, "Crossbar bolt, 5/16″-18 × 4½″", "1"),
-    (14, "Crossbar tube, ½″ OD × 81 mm (3³⁄₁₆″)", "1"),
-    (15, "Claw-lock ball-lock pin, ⅜″ × 4½″ grip", "1"),
-    (16, "Nyloc nut (plus a washer each end)", "9"),
-    (17, "Trigger-return spring", "1"),
-    (18, "¼″ screw eye", "1"),
-    (19, "Lanyard", "1"),
+    (6, "Thrust washer, 1⁄32″: ⅝″ ID and ½″ ID", "2 + 2"),
+    (7, "Stop spacer, ½″ OD × 5⁄16″ steel", "4"),
+    (8, "Claw axle, ⅝″-11 × 5½″ Grade 8", "1"),
+    (9, "Sear pivot, ½″-13 × 5½″ Grade 8", "1"),
+    (10, "Mount bolt, ½″-13 × 5½″ Grade 5, large washers", "4"),
+    (11, "Stop bolt, 5/16″-18 × 5″", "2"),
+    (12, "Crossbar bolt, 5/16″-18 × 4½″", "1"),
+    (13, "Crossbar tube, ½″ OD × 81 mm (3³⁄₁₆″)", "1"),
+    (14, "Claw-lock ball-lock pin, ⅜″ × 4½″ grip", "1"),
+    (15, "Nyloc nut (plus a washer each end)", "9"),
+    (16, "Trigger-return spring", "1"),
+    (17, "¼″ screw eye", "1"),
+    (18, "Lanyard", "1"),
 ]
 def side_pt(c, zz): return P3(c[0], c[1], zz)
 lay = lambda k_: Z[k_][1]
@@ -233,20 +224,19 @@ ANCH = {   # part -> (3D anchor, balloon position in SVG units)
     3: ((22, 36, lay("lay2")), (-55, -95)),
     4: ((SP[0], SP[1] + 8, lay("lay2")), (-205, -55)),
     5: ((TIE1[0], TIE1[1], lay("pins")), (-25, 115)),
-    6: ((tor_D / 2, 2, -Z["tor"][0]), (5, -180)),
-    7: ((0, 13.5, lay("wash")), (-135, -85)),
-    8: ((S1[0], S1[1] - 6.35, lay("spacer")), (-10, 165)),
-    9: ((0, -11, Z["bolt0"] + 139.7 + 10), (-345, 290)),
-    10: ((SP[0], SP[1] - 9, Z["bolt0"] + 139.7 + 8), (-440, 245)),
-    11: ((M3[0], M3[1] + 9, Z["bolt0"] + 139.7 + 8), (-495, 105)),
-    12: ((S2[0], S2[1] + 6, Z["bolt0"] + 127.0 + 5), (-425, 130)),
-    13: ((crossbar[0], crossbar[1] - 6, Z["bolt0"] + 114.3 + 5), (-420, 370)),
-    14: ((crossbar[0], crossbar[1] - 6.35, 25), (-80, 245)),
-    15: ((CL[0], CL[1] + 15, Z["bolt0"] + 131), (-318, 108)),
-    16: ((M2[0], M2[1] - 11, -(Z["uw"][1] + 6) - 15), (320, 60)),
-    17: ((20, -196, 0), (25, 290)),
-    18: ((eye[0] + 5, eye[1], 0), (120, 300)),
-    19: ((crossbar[0] - 40, crossbar[1] - 65, 0), (-35, 250)),
+    6: ((0, 13.5, lay("wash")), (-135, -85)),
+    7: ((S1[0], S1[1] - 6.35, lay("spacer")), (-10, 165)),
+    8: ((0, -11, Z["bolt0"] + 139.7 + 10), (-345, 290)),
+    9: ((SP[0], SP[1] - 9, Z["bolt0"] + 139.7 + 8), (-440, 245)),
+    10: ((M3[0], M3[1] + 9, Z["bolt0"] + 139.7 + 8), (-495, 105)),
+    11: ((S2[0], S2[1] + 6, Z["bolt0"] + 127.0 + 5), (-425, 130)),
+    12: ((crossbar[0], crossbar[1] - 6, Z["bolt0"] + 114.3 + 5), (-420, 370)),
+    13: ((crossbar[0], crossbar[1] - 6.35, 25), (-80, 245)),
+    14: ((CL[0], CL[1] + 15, Z["bolt0"] + 131), (-318, 108)),
+    15: ((M2[0], M2[1] - 11, -(Z["uw"][1] + 6) - 15), (320, 60)),
+    16: ((20, -196, 0), (25, 290)),
+    17: ((eye[0] + 5, eye[1], 0), (120, 300)),
+    18: ((crossbar[0] - 40, crossbar[1] - 65, 0), (-35, 250)),
 }
 def callouts(scale=1.0):
     o = []
@@ -271,7 +261,7 @@ for n, (p3, (dx, dy)) in ANCH.items():
 X0, X1, Y0, Y1 = min(xs) - 6, max(xs) + 6, min(ys) - 6, max(ys) + 6
 W, H = X1 - X0, Y1 - Y0
 svg_page = (f'<svg viewBox="{X0:.0f} {Y0:.0f} {W:.0f} {H:.0f}" class="explode" role="img" aria-label="Isometric exploded view of the catch: '
-            'the stock with its side pocket in the middle; on each side the torsion spring, two layers each of claw and sear with roll pins between, thrust washers, '
+            'the stock with its side pocket in the middle; on each side two layers each of claw and sear with roll pins between, thrust washers, '
             'stop spacers and the frame plate; all bolts pulled out to the near side and their nuts to the far side; the crossbar, return spring, screw eye and lanyard below.">'
             + body + callouts() + "</svg>")
 # standalone: drawing on the left, parts list on the right

@@ -115,7 +115,7 @@ COLORS = {
     "spring": "#30353b", "red": "#d93a4d", "tube": "#9ea7b0", "cord": "#c0392b", "eye": "#b4bcc4",
 }
 
-# ---- stock: three laminations, pockets, recesses and every hole
+# ---- stock: three laminations, pockets and every hole
 def stock_part(z0, z1, pocket_side):
     s = cq.Solid.makeBox(STOCK_X[1] - STOCK_X[0], y_top - y_bot, z1 - z0, V(STOCK_X[0], y_bot, z0))
     cuts = []
@@ -126,12 +126,6 @@ def stock_part(z0, z1, pocket_side):
         sgn = pocket_side
         zf0, zf1 = (z_floor, ZS + 1) if sgn > 0 else (-ZS - 1, -z_floor)
         cuts.append(slab(pocket, zf0, zf1, tol=0.15))
-        zr0, zr1 = (z_floor - recess_dp, z_floor + 0.5) if sgn > 0 else (-z_floor - 0.5, -z_floor + recess_dp)
-        cuts.append(cyl(recess_d / 2, zr0, zr1))
-        # 1/8" hole for the spring's wood leg
-        lx, ly = 14.5 * math.cos(math.radians(LEG_W)), 14.5 * math.sin(math.radians(LEG_W))
-        zl0, zl1 = (z_floor - recess_dp - 8, z_floor - recess_dp + 0.5) if sgn > 0 else (-z_floor + recess_dp - 0.5, -z_floor + recess_dp + 8)
-        cuts.append(cyl(1.7, zl0, zl1, (lx, ly)))
     else:
         cuts.append(cq.Solid.makeCylinder(2.0, 42, V(ret_eye[0], y_bot - 1, 0), V(0, 1, 0)))   # 5/32" screw-eye pilot
     for c_ in cuts:
@@ -142,9 +136,6 @@ def stock_part(z0, z1, pocket_side):
 from shapely.geometry import Point as _Pt
 _ream = _Pt(CL).buffer(3 / 8 * IN / 2 + 0.05, resolution=64)
 claw3, frame3 = claw.difference(_ream), frame.difference(_ream)
-LEG_ANG = math.degrees(math.atan2(LEG[1], LEG[0]))     # claw leg hole angle
-TOR_FRAC = 100.0                                       # wood leg sits ~100 deg round from the claw leg (drilled at assembly)
-LEG_W = LEG_ANG - TOR_FRAC
 bt = board_t
 add("Stock, near 2×6", 1, "stock_n", lambda: stock_part(ZS - bt, ZS, +1), color="wood", group="stock")
 add("Stock, ¾″ plywood core", 1, "stock_p", lambda: stock_part(-ZS + bt, ZS - bt, 0), color="ply", group="stock")
@@ -160,21 +151,6 @@ def side(sg):
     nm = "near" if sg > 0 else "far"
     mz = (lambda f: f) if sg > 0 else (lambda f: (lambda: mirror_z(f())))
     ez = lambda d: (0, 0, sg * d)
-    # torsion spring (opposite hands left and right: the mirror does that)
-    def tor_spring():
-        r = tor_D / 2
-        z0 = z_floor - recess_dp + 0.6 + tor_wire / 2
-        coil, a0, ztop = helix_spring(r, tor_wire, z0, tor_coils + TOR_FRAC / 360, LEG_ANG)
-        lr = 14.5
-        th1, th0 = math.radians(LEG_ANG), math.radians(a0)
-        top_leg = rod((r * math.cos(th1), r * math.sin(th1), ztop), (lr * math.cos(th1), lr * math.sin(th1), ztop), tor_wire / 2) \
-            .fuse(rod((lr * math.cos(th1), lr * math.sin(th1), ztop), (lr * math.cos(th1), lr * math.sin(th1), z_in + t - 1), tor_wire / 2))
-        thw = math.radians(LEG_W)
-        bot_leg = rod((r * math.cos(th0), r * math.sin(th0), z0), (lr * math.cos(thw), lr * math.sin(thw), z0), tor_wire / 2) \
-            .fuse(rod((lr * math.cos(thw), lr * math.sin(thw), z0), (lr * math.cos(thw), lr * math.sin(thw), z0 - 7), tor_wire / 2))
-        return coil.fuse(top_leg).fuse(bot_leg)
-    add(f"Torsion spring, ¾″ ID ({'LH' if sg > 0 else 'RH'}), {nm} side", 6, f"tor_{nm}", mz(tor_spring),
-        explode=ez(E["tor"]), color="spring", group=nm)
     # claw and sear layers
     for li, (key, z0, z1) in enumerate([("in", z_in, z_c), ("out", z_c, z_out)]):
         add(f"Claw layer ({'inner' if li == 0 else 'outer'}), {nm} side", 3, f"claw_{key}_{nm}",
@@ -189,13 +165,13 @@ def side(sg):
         add(f"Roll pin ³⁄₁₆″ × ¼″, {nm} side", 5, f"rollpin_{nm}", mz(rollpin), pos=(c[0], c[1], 0),
             explode=ez(E["pins"]), color="pin", group=nm)
     # thrust washers
-    add(f"Thrust washer 1⁄32″, ⅝″ ID, {nm} side", 7, f"tw58_{nm}", mz(lambda: tube(13.5, 8.2, z_out, ZS)),
+    add(f"Thrust washer 1⁄32″, ⅝″ ID, {nm} side", 6, f"tw58_{nm}", mz(lambda: tube(13.5, 8.2, z_out, ZS)),
         explode=ez(E["wash"]), color="washer", group=nm)
-    add(f"Thrust washer 1⁄32″, ½″ ID, {nm} side", 7, f"tw12_{nm}", mz(lambda: tube(11.0, 6.6, z_out, ZS)), pos=(SP[0], SP[1], 0),
+    add(f"Thrust washer 1⁄32″, ½″ ID, {nm} side", 6, f"tw12_{nm}", mz(lambda: tube(11.0, 6.6, z_out, ZS)), pos=(SP[0], SP[1], 0),
         explode=ez(E["wash"]), color="washer", group=nm)
     # stop spacers
     for c in (S1, S2):
-        add(f"Stop spacer ½″ OD × 5⁄16″, {nm} side", 8, f"spacer_{nm}", mz(lambda: tube(tube_r, 4.2, z_floor, ZS)), pos=(c[0], c[1], 0),
+        add(f"Stop spacer ½″ OD × 5⁄16″, {nm} side", 7, f"spacer_{nm}", mz(lambda: tube(tube_r, 4.2, z_floor, ZS)), pos=(c[0], c[1], 0),
             explode=ez(E["spacer"]), color="tube", group=nm)
     # frame plate pair
     for key, z0, z1 in [("in", FR[0], FR[0] + frame_t / 2), ("out", FR[0] + frame_t / 2, FR[1])]:
@@ -208,12 +184,12 @@ side(-1)
 # ---- through-bolts: heads near side, nyloc nuts far side
 #  key: (centre, dia, length, head across-flats, head h, nut h, washer OD, grade, label, num)
 BOLTS = [
-    ("axle", (0, 0), 5 / 8 * IN, 5.5 * IN, 15 / 16 * IN, 10.0, 17.5, 1.3125 * IN, "g8", "Claw axle ⅝″-11 × 5½″ Grade 8", 9),
-    ("pivot", SP, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.0625 * IN, "g8", "Sear pivot ½″-13 × 5½″ Grade 8", 10),
-] + [(f"mount{i + 1}", m, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.5 * IN, "g5", f"Mount bolt ½″-13 × 5½″ Grade 5 (M{i + 1})", 11)
+    ("axle", (0, 0), 5 / 8 * IN, 5.5 * IN, 15 / 16 * IN, 10.0, 17.5, 1.3125 * IN, "g8", "Claw axle ⅝″-11 × 5½″ Grade 8", 8),
+    ("pivot", SP, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.0625 * IN, "g8", "Sear pivot ½″-13 × 5½″ Grade 8", 9),
+] + [(f"mount{i + 1}", m, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.5 * IN, "g5", f"Mount bolt ½″-13 × 5½″ Grade 5 (M{i + 1})", 10)
      for i, m in enumerate((M1, M2, M3, M4))] + [
-    ("stop1", S1, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (overtravel)", 12),
-    ("stop2", S2, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (open)", 12),
+    ("stop1", S1, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (overtravel)", 11),
+    ("stop2", S2, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (open)", 11),
 ]
 z_fr_out_exp = FR[1] + E["fr_out"]                    # outer face of the exploded near frame plate
 for key, c, d, L, af, hh, nh, wod, col, label, num in BOLTS:
@@ -221,23 +197,23 @@ for key, c, d, L, af, hh, nh, wod, col, label, num in BOLTS:
     off_b = z_fr_out_exp + 18 + HW - seat + L          # bolt tip clears the exploded plate
     add(label, num, f"bolt_{d:.2f}_{L:.0f}_{af:.2f}", lambda d=d, L=L, af=af, hh=hh: bolt(d, L, af, hh),
         pos=(c[0], c[1], seat), explode=(0, 0, off_b), color=col, rng=(0, 0.6), group="bolts")
-    add(f"Washer under head ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 16, f"washer_{wod:.1f}_{d:.2f}",
+    add(f"Washer under head ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 15, f"washer_{wod:.1f}_{d:.2f}",
         lambda wod=wod, d=d: washer_(wod, d + 0.8, HW), pos=(c[0], c[1], FR[1]),
         explode=(0, 0, z_fr_out_exp + 8 - FR[1]), color="washer", rng=(0.1, 0.7), group="bolts")
-    add(f"Washer under nut ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 16, f"washer_{wod:.1f}_{d:.2f}",
+    add(f"Washer under nut ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 15, f"washer_{wod:.1f}_{d:.2f}",
         lambda wod=wod, d=d: washer_(wod, d + 0.8, HW), pos=(c[0], c[1], -FR[1] - HW),
         explode=(0, 0, -(z_fr_out_exp + 8 - FR[1])), color="washer", rng=(0.1, 0.7), group="nuts")
-    add(f"Nyloc nut ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 16, f"nut_{d:.2f}_{af:.2f}",
+    add(f"Nyloc nut ({label.split(' ')[0].lower()} {label.split(' ')[1].lower()})", 15, f"nut_{d:.2f}_{af:.2f}",
         lambda d=d, af=af, nh=nh: nyloc(d, af, nh), pos=(c[0], c[1], -FR[1] - HW),
         explode=(0, 0, -(z_fr_out_exp + 26 - FR[1])), color="nut", rng=(0, 0.6), group="nuts")
 
 # ---- crossbar under the stock
 cb = crossbar
-add("Crossbar bolt 5/16″-18 × 4½″", 13, "xbar_bolt", lambda: bolt(5 / 16 * IN, 4.5 * IN, 0.5 * IN, 5.2),
+add("Crossbar bolt 5/16″-18 × 4½″", 12, "xbar_bolt", lambda: bolt(5 / 16 * IN, 4.5 * IN, 0.5 * IN, 5.2),
     pos=(cb[0], cb[1], z_out), explode=(0, 0, E["lay_out"] + 4.5 * IN + 30), color="zinc", rng=(0, 0.6), group="crossbar")
-add("Crossbar nyloc nut", 16, "xbar_nut", lambda: nyloc(5 / 16 * IN, 0.5 * IN, 8.5),
+add("Crossbar nyloc nut", 15, "xbar_nut", lambda: nyloc(5 / 16 * IN, 0.5 * IN, 8.5),
     pos=(cb[0], cb[1], -z_out), explode=(0, 0, -(E["lay_out"] + 30)), color="nut", rng=(0, 0.6), group="crossbar")
-add("Crossbar tube ½″ OD × 81 mm", 14, "xbar_tube", lambda: tube(tube_r, 4.2, -z_in, z_in),
+add("Crossbar tube ½″ OD × 81 mm", 13, "xbar_tube", lambda: tube(tube_r, 4.2, -z_in, z_in),
     pos=(cb[0], cb[1], 0), explode=(0, -40, 0), color="tube", group="crossbar")
 
 # ---- claw-lock ball-lock pin (handle near side)
@@ -249,7 +225,7 @@ def ball_lock():
     knob = cyl(7.9, 0, 6).fuse(cyl(6.0, 6, 14)).fuse(cyl(4.0, 14, 19))
     ring = cq.Solid.makeTorus(15, 1.6, V(0, 15 + 4.0, 19), V(1, 0, 0))
     return shaft.fuse(tipc).fuse(balls).fuse(knob).fuse(ring).clean()
-add("Claw-lock ball-lock pin ⅜″, 4½″ grip", 15, "balllock", ball_lock, pos=(CL[0], CL[1], FR[1]),
+add("Claw-lock ball-lock pin ⅜″, 4½″ grip", 14, "balllock", ball_lock, pos=(CL[0], CL[1], FR[1]),
     explode=(0, 0, z_fr_out_exp + 40 + 4.5 * IN - FR[1]), color="red", rng=(0, 0.55), group="lock")
 
 # ---- return spring, screw eye, lanyard (assembled: latched, so the crossbar is where catch_gen puts it)
@@ -259,7 +235,7 @@ def screw_eye():
     shank = cq.Solid.makeCylinder(3.175, 40, V(0, 6.5, 0), V(0, 1, 0))
     tip = cq.Solid.makeCone(3.175, 0.4, 6, V(0, 46.5, 0), V(0, 1, 0))
     return ring.fuse(shank).fuse(tip).clean()
-add("¼″ screw eye", 18, "eye", screw_eye, pos=eye_c, explode=(0, -150, 0), color="eye", rng=(0.2, 0.9), group="spring")
+add("¼″ screw eye", 17, "eye", screw_eye, pos=eye_c, explode=(0, -150, 0), color="eye", rng=(0.2, 0.9), group="spring")
 
 def ret_spring():
     a = V(cb[0], cb[1], 0.0); b = V(eye_c[0], eye_c[1], 0.0)
@@ -279,7 +255,7 @@ def ret_spring():
     s = s.rotate(V(0, 0, 0), V(0, 1, 0), 90)            # z -> +x
     s = s.rotate(V(0, 0, 0), V(0, 0, 1), ang)
     return s.translate(a)
-add("Trigger-return spring", 17, "retspring", ret_spring, explode=(0, -70, 0), color="spring", rng=(0.2, 0.9), group="spring")
+add("Trigger-return spring", 16, "retspring", ret_spring, explode=(0, -70, 0), color="spring", rng=(0.2, 0.9), group="spring")
 
 def lanyard():
     zk = 16.0                                            # tied round the tube beside the spring hook
@@ -292,7 +268,7 @@ def lanyard():
         r = rod(p, q, 2.5).fuse(ball(q, 2.5))
         s = s.fuse(r)
     return s
-add("Lanyard", 19, "lanyard", lanyard, explode=(0, -40, 0), color="cord", group="crossbar")
+add("Lanyard", 18, "lanyard", lanyard, explode=(0, -40, 0), color="cord", group="crossbar")
 
 print("parts", len(parts), "unique shapes", len(shapes))
 

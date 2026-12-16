@@ -69,8 +69,6 @@ for k, lab, c, d, dt, note in H:
                   "x_mm": round(c[0], 1), "below_top_mm": round(YT - c[1], 1),
                   "x": ("ahead " if c[0] > 0.05 else "behind " if c[0] < -0.05 else "") + (both(abs(c[0])) if abs(c[0]) > 0.05 else "on the line"),
                   "down": both(YT - c[1])})
-table.append({"key": "R", "what": "Spring recess", "drill": "1-3/8″ Forstner", "note": f"{frac(recess_dp)} deep into each pocket floor, on A",
-              "x_mm": 0.0, "below_top_mm": round(YT, 1), "x": "on the line", "down": both(YT)})
 
 # ------------------------------------------------------------------ PDF helpers
 MM = 1 / 25.4
@@ -121,8 +119,6 @@ def side_template(pdf, mirror):
     ax.text(xl[0] + 2, YB - 4.5, "BOTTOM EDGE of stock", fontsize=7, weight="bold")
     # the pocket: shaded, solid outline (this is what the router template window is)
     ax.add_patch(gpatch(pocket, s, fc="#e4e4e4", ec=INK, lw=1.2, hatch="////", zorder=0))
-    ax.add_patch(Circle((0, 0), recess_d / 2, fill=False, ec=INK, lw=0.7, ls=(0, (3, 2))))
-    ax.text(-s * 13, 15, "R", fontsize=7, weight="bold", ha="right" if s > 0 else "left")
     wx = (BOTCUT[0] + BOTCUT[2]) / 2
     ax.text(s * wx, YB + 30, "POCKET\n5/16″ deep\n(shaded)", fontsize=7, weight="bold", ha="center", va="center",
             bbox=dict(fc="white", ec="none", pad=0.8))
@@ -148,8 +144,7 @@ def side_template(pdf, mirror):
         ax.text(P(c)[0] + off[0] * s, P(c)[1] + off[1], txt, fontsize=7, color=col, ha=ha, va="center", weight="bold",
                 bbox=dict(fc="white", ec="none", pad=0.4, alpha=0.85))
     scale_bars(fig, 147, 6)
-    fig.text(12.7 / 279.4, 7 / 215.9, "Stock 3-3/4″ × 5-1/2″ (2×6 + 3/4″ ply + 2×6); edge lines exactly 5-1/2″ apart.\n"
-             "R = 1-3/8″ spring recess, 3/8″ below the pocket floor, centred on A.", fontsize=7, color=MUTE)
+    fig.text(12.7 / 279.4, 7 / 215.9, "Stock 3-3/4″ × 5-1/2″ (2×6 + 3/4″ ply + 2×6); edge lines exactly 5-1/2″ apart.", fontsize=7, color=MUTE)
     pdf.savefig(fig); plt.close(fig)
 
 # ------------------------------------------------------------------ page: overview + sequence
@@ -169,7 +164,6 @@ def overview(pdf):
     ax = mm_axes(fig, 10, 18, 170, 182, (-200, 140), (-300, 64), scale=0.5)
     ax.add_patch(Rectangle((-200, YB), 340, STOCK_H, fc="#f0e2c2", ec="#9b7a45", lw=0.8))
     ax.add_patch(gpatch(pocket, 1, fc="#d8c49a", ec=INK, lw=0.6))
-    ax.add_patch(Circle((0, 0), recess_d / 2, fill=False, ec=INK, lw=0.5, ls=(0, (2, 1.5))))
     xs, ys = frame_outline.exterior.xy; ax.plot(xs, ys, color=BLUE, lw=0.5, ls=(0, (4, 2)))
     for kk, lab, c, d, dt, note in H:
         ax.add_patch(Circle(c, d / 2, fc="white", ec=RED if kk == "L" else INK, lw=0.6))
@@ -185,11 +179,8 @@ def overview(pdf):
     for sg in (1, -1):
         xa = cx + sg * STOCK_W / 2; xb = cx + sg * z_floor
         ax.add_patch(Rectangle((min(xa, xb), cy - STOCK_H / 2 + (plo - YB)), pocket_d, phi - plo, fc="#5b4a33", ec=INK, lw=0.5))
-        xa2 = cx + sg * (z_floor - recess_dp)
-        ax.add_patch(Rectangle((min(xb, xa2), cy - STOCK_H / 2 + (0 - YB) - recess_d / 2), recess_dp, recess_d, fc="#5b4a33", ec=INK, lw=0.5))
     ax.text(cx, cy + STOCK_H / 2 + 10, "END SECTION at the axle line", ha="center", fontsize=6.5, weight="bold")
     ax.text(cx + STOCK_W / 2 + 6, cy + 25, "5/16″ pocket,\nboth faces", fontsize=5.8, va="center")
-    ax.text(cx + STOCK_W / 2 + 6, cy - 5, "R: 1-3/8″ recess,\n3/8″ deeper", fontsize=5.8, va="center")
     ax.text(cx, cy - STOCK_H / 2 - 7, "middle of the stock stays solid", ha="center", fontsize=6)
     def dim(x0, x1, y, txt):
         ax.annotate("", xy=(x0, y), xytext=(x1, y), arrowprops=dict(arrowstyle="<->", lw=0.5, color=MUTE))
@@ -200,7 +191,7 @@ def overview(pdf):
     for r in table:
         fig.text(tx, y, f"{r['key']:<3}", fontsize=6.8, weight="bold", color=RED if r["key"] == "L" else INK)
         fig.text(tx + 0.03, y, f"{r['drill']:<6} {r['what']}" + ("  (assembly only)" if r["key"] == "L" else ""), fontsize=6.8)
-        fig.text(tx + 0.03, y - 0.018, r["note"] if r["key"] == "R" else f"{r['x']}; {r['down']} down", fontsize=6, color=MUTE)
+        fig.text(tx + 0.03, y - 0.018, f"{r['x']}; {r['down']} down", fontsize=6, color=MUTE)
         y -= 0.041
     y -= 0.01
     fig.text(tx, y, "Order of work", fontsize=8.5, weight="bold"); y -= 0.028
@@ -242,7 +233,6 @@ def jig_page(pdf):
         "Drill guide blocks",
         "• Run the matching bit through the block once to clean the printed bore. Set the block on a punch mark (line the red notches up with the",
         "   crosshair lines) and drill through the block. 50 mm of guide keeps a hand drill square through 3-3/4″. Drill halfway from each side.",
-        "• Spring recess R: tap a 5/8″ dowel into the axle hole, trim it flush with the pocket floor, and let the Forstner's centre spur bite in it.",
     ]
     y = 0.36
     for n_ in notes:
@@ -313,7 +303,6 @@ def svg_overview():
         return out
     o.append(f'<rect x="{X0}" y="{-YT:.1f}" width="{X1 - X0}" height="{STOCK_H:.1f}" class="wood"/>')
     o.append(f'<path d="{gp(pocket)}" class="void"/>')
-    o.append(f'<circle cx="0" cy="0" r="{recess_d / 2:.2f}" class="ghost"/>')
     fo = " ".join(f"{x:.1f},{-y:.1f}" for x, y in frame_outline.exterior.coords)
     o.append(f'<polygon points="{fo}" class="ghost"/>')
     for k, lab, c, d, dt, note in H:
@@ -321,7 +310,6 @@ def svg_overview():
         dy = {"S1": d / 2 + 9.5, "A": -(d / 2 + 2.5)}.get(k, -(d / 2 + 2.5))
         dx = {"A": 13}.get(k, 0)
         o.append(T(c[0] + dx, -c[1] + dy, k, "middle", "hk" + (" red" if k == "L" else "")))
-    o.append(T(-11, 27, "R", "middle", "hk"))
     o.append(f'<line x1="0" x2="0" y1="{-YT - 22:.1f}" y2="{-(YB - 14):.1f}" class="axleline"/>')
     o.append(T(2.5, -YT - 16, "axle line = rope at full draw", cls="red", size=7))
     o.append(T(X0 + 3, -YT - 5, "SIDE FACE (both faces, mirror images)", size=7.5, cls="b"))
@@ -341,8 +329,6 @@ def svg_overview():
     for sg in (1, -1):
         xa, xb = cx + sg * STOCK_W / 2, cx + sg * z_floor
         o.append(f'<rect x="{min(xa, xb):.1f}" y="{-phi:.1f}" width="{pocket_d:.1f}" height="{phi - plo:.1f}" class="cutout"/>')
-        xc = cx + sg * (z_floor - recess_dp)
-        o.append(f'<rect x="{min(xb, xc):.1f}" y="{-recess_d / 2:.1f}" width="{recess_dp:.1f}" height="{recess_d:.1f}" class="cutout"/>')
     o.append(T(cx, -YT - 5, "END SECTION", "middle", size=7.5, cls="b"))
     o.append(T(cx, -YB + 10, "middle stays solid", "middle", size=6.5))
     top = -YT - 30; bot = yd + 8
@@ -350,7 +336,7 @@ def svg_overview():
     defs = ('<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
             '<path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>')
     return (f'<svg viewBox="{X0 - 2} {top:.1f} {X1b - X0 + 4:.1f} {bot - top:.1f}" class="cuts" role="img" '
-            f'aria-label="Side face of the stock at the catch showing the shallow pocket, the spring recess and the nine holes, dimensioned from the axle line, plus an end section showing a 5/16 inch pocket in each face and the solid middle.">'
+            f'aria-label="Side face of the stock at the catch showing the shallow pocket and the holes, dimensioned from the axle line, plus an end section showing a 5/16 inch pocket in each face and the solid middle.">'
             + defs + "".join(o) + "</svg>")
 
 json.dump({"svg": svg_overview(), "table": table, "pocket": {"l": frac(PK_L), "l_mm": round(PK_L, 1), "behind": frac(-PX0), "ahead": frac(PX1),

@@ -122,7 +122,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <div class="hero">
 <figure>
-<svg class="mech" id="mech" viewBox="-186 -62 302 270" role="img" aria-label="Side view of the catch with the frame plate lifted off: the shallow pocket in the side of the stock, the rotating claw holding the rope string, the sear and its long trigger arm hanging out the bottom to the crossbar, the torsion spring round the axle, the return spring under the stock, and a red safety pin.">
+<svg class="mech" id="mech" viewBox="-186 -62 302 270" role="img" aria-label="Side view of the catch with the frame plate lifted off: the shallow pocket in the side of the stock, the rotating claw holding the rope string, the sear and its long trigger arm hanging out the bottom to the crossbar, the return spring under the stock, and a red safety pin.">
 <rect id="stock" x="-186" width="302" fill="var(--wood)" stroke="var(--woodE)" stroke-width=".7"/>
 <path id="pocket" fill="var(--ink)" opacity=".13" stroke="var(--woodE)" stroke-width=".6" stroke-dasharray="3 2"/>
 <g id="mounts"></g>
@@ -163,7 +163,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div class="asm">
 <figure>/*ORTHO*/<figcaption>Plan and side elevation to scale, prod on the right. The prod flex and the 24″ from prod to claw are illustrative: put the claw where the rope sits at your full draw.</figcaption></figure>
 <div>
-<figure class="sect">/*SECTION*/<figcaption>Section A–A, at the claw axle. Reading across: frame plate, washer, claw in its pocket, solid stock, then the same again. The ⅝″ axle runs through all of it, and a torsion spring sits in a recess behind each claw.</figcaption></figure>
+<figure class="sect">/*SECTION*/<figcaption>Section A–A, at the claw axle. Reading across: frame plate, washer, claw in its pocket, solid stock, then the same again. The ⅝″ axle runs through all of it.</figcaption></figure>
 <ul style="margin-top:18px">
 <li><b>Rope height is the one dimension to get right.</b> The rope centre sits /*RH*/ above the top of the stock, the centre of a 1.125″ PEX bolt lying on it.</li>
 <li><b>Mount the prod low.</b> Keep the top of the spring pack below the top of the stock so the bolt flies over it. The rope then runs slightly downhill from the claw to the prod eyes, which is the safe direction: it pushes the rope down into the throat, not up over the finger.</li>
@@ -186,7 +186,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li><b>Load and move</b>Lay the bolt on the stock against the rope, between the claws. The engine can now be moved: the claws are pinned to the frame, so the trigger does nothing even if it is knocked.</li>
 <li class="s"><b>Pull the pin on command</b>Lanyard slack, crew clear, then pull the pin.</li>
 <li><b>Fire</b>Pull the lanyard rearward. After a short take-up both sears break at 12° and the claws flip open 55° against the rear stops.</li>
-<li><b>Reset</b>Nothing to do: each claw's torsion spring holds it open, and the return spring under the stock pulls the crossbar forward so both sears ride the lobes, ready to drop in on the next draw.</li>
+<li><b>Reset</b>Nothing to do: the return spring under the stock pulls the crossbar forward so both sears ride the claws' lobes. Each lobe is a gentle spiral, so that same push holds the claw open, ready for the next draw.</li>
 </ol>
 </div>
 </section>
@@ -216,7 +216,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <ul>
 <li><b>The through-slot</b>: gone. A 5⁄16″ pocket in each face replaces it, about a sixth of the wood, and the axle and pivot are supported by wood along their whole length.</li>
 <li><b>Printed trigger arm</b>: gone. Each steel sear now has its own arm, and a crossbar under the stock ties the two together so they always release together.</li>
-<li><b>Claw spring</b>: now a small torsion spring around the axle, in a recess behind each claw. A 5⁄16″ pocket has no room for an extension spring. The trigger-return spring under the stock stays.</li>
+<li><b>No claw spring</b>: the lobe the sear rides on spirals in by 4.5 mm toward its open end, so the trigger-return spring, pushing through the sear, also turns a fired claw open (about 0.65 in·lbf). No torsion springs, no recesses, nothing to wind.</li>
 <li><b>Tie bolts and sleeves</b>: gone. Flush roll pins hold each pair of layers, because there is only 1⁄32″ to spare in the pocket.</li>
 <li><b>Second safety pin</b>: still gone. The claw-lock pin alone holds the string and makes the trigger dead.</li>
 </ul>
@@ -264,7 +264,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <section class="band alt" id="bom">
 <div class="wrap">
 <h2>Shopping list: everything to order</h2>
-<p>Every bought part for one complete catch, both sides, with a listing to order it from, plus the few tools the build needs that a general workshop may not have. Most parts go in as bought. Four need a small job first, marked in orange: cut the roll pins in half, cut the spacers and crossbar tube from one steel tube, wind the two torsion springs from music wire, and move the screw eye to suit the stock return spring. Numbers match the 3D parts list above. Each part also says whether Home Depot or Lowe's carries it, so you can order only what the stores don't have.</p>
+<p>Every bought part for one complete catch, both sides, with a listing to order it from, plus the few tools the build needs that a general workshop may not have. Most parts go in as bought. Three need a small job first, marked in orange: cut the roll pins to length, cut the spacers and crossbar tube from one steel tube, and move the screw eye to suit the stock return spring. Numbers match the 3D parts list above. Each part also says whether Home Depot or Lowe's carries it, so you can order only what the stores don't have.</p>
 <p class="note">Links found by Amazon search on 16 December 2026; stock and prices weren't checked, so confirm the size, grade and pack quantity on each page before ordering. A fallback listing is given where one was found. Spreadsheet version: <a href="https://github.com/jhandel/ballista-string-catch/blob/main/bom.csv" target="_blank" rel="noopener noreferrer">bom.csv</a>.</p>
 /*BOM*/
 </div>
@@ -299,7 +299,6 @@ code{font-size:14px;overflow-wrap:anywhere}
 <tr><td>5/16″ bolt, 4½″, nyloc, through a ½″ OD steel tube 81 mm (3³⁄₁₆″) long</td><td>1</td><td>Crossbar joining the two trigger arms, under the stock</td></tr>
 <tr><td>³⁄₁₆″ × ¼″ steel roll pin</td><td>10</td><td>Hold each pair of layers together: 2 per claw, 3 per sear</td></tr>
 <tr><td>⅜″ ball-lock pin, ≥4¼″ grip (4½″ is a common size), red flag</td><td>1</td><td>The safety, through plates, claws and stock</td></tr>
-<tr><td>Torsion spring, ¾″ ID, 0.047″ music wire, about 6 coils, straight legs: ~1 in·lbf with the claw fully open, ~1.7 in·lbf latched</td><td>2</td><td>Round the axle behind each claw. One left-hand and one right-hand wound</td></tr>
 <tr><td>Trigger-return spring: extension spring, ~6″ over hooks, ½″ OD, ~1.2 lbf at 6½″, under 3 lbf at 8⅜″</td><td>1</td><td>Crossbar to screw eye under the stock</td></tr>
 <tr><td>¼″ screw eye</td><td>1</td><td>Return spring anchor, bottom of stock</td></tr>
 </tbody></table></div>
@@ -342,8 +341,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div>
 <h3>Assembly</h3>
 <ul>
-<li><b>Each side, in order:</b> torsion spring into its recess, claw onto the axle into the pocket, sear onto its pivot with its arm down through the pocket, a 1⁄32″ washer on each, then the stop spacers, then the frame plate. Then bolt the crossbar through the bottoms of both arms, with its tube between them.</li>
-<li><b>Torsion spring:</b> bend the legs straight out from the coil. Put the claw at full open against the rear stop, with one leg in the small hole in the claw. Wind the other leg about 100° in the closing direction and drill a ⅛″ hole in the recess floor where it lands. Let go of the claw and it should flip open firmly. The left and right springs are opposite hands.</li>
+<li><b>Each side, in order:</b> claw onto the axle into the pocket, sear onto its pivot with its arm down through the pocket, a 1⁄32″ washer on each, then the stop spacers, then the frame plate. Then bolt the crossbar through the bottoms of both arms, with its tube between them.</li>
 <li><b>Trigger-return spring:</b> hook one end over the middle of the crossbar tube, and the other into a ¼″ screw eye in the bottom centreline of the stock, /*EYE*/ ahead of the axle line, with the eye about ⅝″ below the wood. Let go of the lanyard and the arms should snap forward; with the claws open, both sears should press on the claws' round edges.</li>
 <li><b>Tighten everything.</b> The moving plates float in their pockets with about 1⁄32″ to spare, so the axle, pivot, stop and mount bolts clamp the frame plates to the wood, not the moving parts. If a claw binds when you tighten, that pocket is shallow: shim under the frame plate or take a light pass off the floor.</li>
 <li>Moly paste on the claw faces, sear noses and both pivots.</li>
@@ -359,9 +357,9 @@ code{font-size:14px;overflow-wrap:anywhere}
 <section class="band alt" id="cutting">
 <div class="wrap">
 <h2>Cutting the stock</h2>
-<p>Everything you remove from the stock: a 5⁄16″ pocket in each side face, a spring recess in each pocket floor, eight holes side to side, and a pilot hole for the screw eye underneath. Every dimension is measured from the <b>axle line</b>, a line you square around the stock where the rope sits at full draw, and from the <b>top</b> of the stock. The pockets are only in the outer 2×6 faces of your laminated stock (3¾″ × 5½″), so the plywood core is never touched. Each pocket runs out through the top edge (where the claw sticks up) and the bottom edge (where the trigger arm comes out).</p>
+<p>Everything you remove from the stock: a 5⁄16″ pocket in each side face, eight holes side to side, and a pilot hole for the screw eye underneath. Every dimension is measured from the <b>axle line</b>, a line you square around the stock where the rope sits at full draw, and from the <b>top</b> of the stock. The pockets are only in the outer 2×6 faces of your laminated stock (3¾″ × 5½″), so the plywood core is never touched. Each pocket runs out through the top edge (where the claw sticks up) and the bottom edge (where the trigger arm comes out).</p>
 <div class="cutwrap">
-<figure>/*CUTSVG*/<figcaption>Side face and end section to scale. The pocket is shaded; R is the spring recess; the dashed blue outline is where the frame plate will sit. L, the claw-lock pin hole (red), is drilled at assembly, with the claws latched.</figcaption></figure>
+<figure>/*CUTSVG*/<figcaption>Side face and end section to scale. The pocket is shaded; the dashed blue outline is where the frame plate will sit. L, the claw-lock pin hole (red), is drilled at assembly, with the claws latched.</figcaption></figure>
 <div>
 <div class="scroll"><table class="stack"><thead><tr><th>Hole</th><th>Drill</th><th>From axle line</th><th>Below top</th></tr></thead><tbody>/*CUTROWS*/</tbody></table></div>
 <p class="note">The screw eye for the return spring goes in the bottom face on the centreline, /*EYE*/ ahead of the axle line (5/32″ pilot).</p>
@@ -386,7 +384,6 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li><b>Drill</b>Drill A, P, S1, S2 and M1–M4 square with the guide blocks, halfway from each side so they meet in the middle.</li>
 <li><b>Rout face A</b>Tape the router template on and pin it with ½″ dowels through M1–M4. Set the cutter 5⁄16″ below the template and rout in two passes, clockwise round the window.</li>
 <li><b>Rout face B</b>Turn the template over, pin it to the other face the same way, and rout the second pocket.</li>
-<li><b>Recess</b>Tap a ⅝″ dowel into A, trim it flush with the pocket floor, and drill R (1⅜″ Forstner, ⅜″ deep) on its centre. Knock the dowel out. Both faces.</li>
 <li><b>Finish</b>Pilot and fit the screw eye underneath. Leave L for assembly.</li>
 </ol>
 <p class="note" style="margin-top:14px">Where the pocket runs out through the top and bottom edges, clamp a scrap block flush with the edge to stop tear-out.</p>
@@ -426,7 +423,7 @@ const $=id=>document.getElementById(id);
 const caps={
 safe:"Loaded and pinned. The claw-lock pin runs through both frame plates, both claws and the stock, so the rope stays held even if a sear or the trigger is knocked. It only fits when both claws are fully latched.",
 ready:"Pin out, ready to fire. The rope pulls the claw forward and the sear holds it. The sear face is hooked 3°, so the string load pulls the sear further in, never out.",
-fired:"Lanyard pulled. After a slight take-up both sears swing 12° and let go, the rope throws the claws 55° open against the rear stops, and the torsion springs hold them there for the next draw.",
+fired:"Lanyard pulled. After a slight take-up both sears swing 12° and let go, the rope throws the claws 55° open against the rear stops, and the sears, riding the spiral lobes, hold them there for the next draw.",
 cocking:"Cranking back. The rope hits the tall rear fingers and rolls the claws shut while the sears ride the lobes. At the end of travel both sears drop into the notches."};
 const tube=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--steelE)"/>`;
 $('tubes').innerHTML=Object.values(D.tubes).map(([x,y])=>tube(x,y,D.tr)).join('');
@@ -442,7 +439,7 @@ function show(k){
   for(const id of['claw','sear'])$(id).setAttribute('d',s[id]);
   const[ra,rb]=s.ret;
   $('spr').innerHTML=`<line x1="${ra[0]}" y1="${ra[1]}" x2="${rb[0]}" y2="${rb[1]}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2 1.4"/><line x1="${rb[0]}" y1="${rb[1]}" x2="${rb[0]}" y2="${D.stock[1]}" stroke="var(--steelE)" stroke-width="1.6"/><circle cx="${rb[0]}" cy="${rb[1]}" r="3" fill="none" stroke="var(--steelE)" stroke-width="1.4"/>`;
-  $('tor').innerHTML=`<circle r="${D.tor}" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 1.2"/><circle cx="${s.leg[0]}" cy="${s.leg[1]}" r="1.6" fill="var(--ink)"/><circle cx="${s.cb[0]}" cy="${s.cb[1]}" r="${D.tr}" fill="var(--steelE)"/>`;
+  $('tor').innerHTML=`<circle cx="${s.cb[0]}" cy="${s.cb[1]}" r="${D.tr}" fill="var(--steelE)"/>`;
   $('string').setAttribute('cx',s.sx);$('string').setAttribute('cy',-D.h);
   $('shaft').style.display=(k=='safe'||k=='ready')?'':'none';
   $('pins').innerHTML=s.pins?`<circle cx="${D.CL[0]}" cy="${D.CL[1]}" r="4.76" fill="var(--red)"/>`:'';
@@ -463,7 +460,6 @@ function show(k){
     T(-182,118,'frame plate (lifted off)','start')
   ];
   if(k=='safe'||k=='ready')L.push(T(70,-D.h+2,'PEX bolt','middle'));
-  L.push(T(14,-17,'torsion spring','start'));
   L.push(T(s.ret[1][0]-4,s.ret[1][1]+13,'return spring','end'));
   if(s.pins){L.unshift(`<line x1="${D.CL[0]-3}" y1="${D.CL[1]-3}" x2="-58" y2="-30" stroke="var(--red)" stroke-width=".6"/>`);
     L.push(`<text x="-60" y="-31" text-anchor="end" fill="var(--red)">claw-lock pin</text>`);}
@@ -496,7 +492,7 @@ $('plates').innerHTML=pl.map(([k,n])=>{const b=D.bounds[k],p=4,w=b[2]-b[0],h=b[3
  const fill=k=='frame'?'var(--frame)':(k=='claw'?'var(--steel)':'var(--steelD)');
  return `<figure><svg viewBox="${b[0]-p} ${-b[3]-p} ${w+2*p} ${h+2*p}" role="img" aria-label="${n} flat pattern"><path d="${D.plates[k]}" fill="${fill}" stroke="var(--steelE)" stroke-width=".6" fill-rule="evenodd"/></svg><figcaption>${n}, ${Math.round(w)} × ${Math.round(h)} mm, cut 4</figcaption></figure>`}).join('');
 
-const cn={"every hole has >= 3.5 mm of steel around it":"Every hole has at least 3.5 mm of steel round it","latched: claw/sear overlap ~0":"Latched: claw and sear touch without overlap","latched: claw clear of stop sleeves":"Latched claw clear of both stops","latched: sear clear of sleeves":"Sear clear of both stops","release: sear rotation needed":"Sear clears the claw's whole swing","opening sweep clear of sleeves":"Claw opens without hitting a stop early","open stop contacts claw at full open":"Rear stop catches the claw at 55°","overtravel stop contacts at -overtravel":"Overtravel stop catches at 4° past latch","sear drops fully into notch at overtravel":"Sear drops fully into the notch when cranked","release take-up small (crisp break)":"Release take-up under 0.5°, then a clean break","claw torsion spring: turns claw open everywhere, coils clear the 5/8\" axle, stress OK":"Torsion spring holds the claw open at every angle, within its stress limit and clear of the axle","spring leg reaches the claw inside the recess":"Spring leg reaches the claw inside the recess","rope closes an open claw (hits trip finger)":"Rope coming back hits the trip finger and closes the claw","return spring pulls both sears in over the whole trigger stroke":"Return spring pulls both sears in over the whole trigger stroke","return spring runs clear below the stock":"Return spring runs clear below the stock","crossbar stays below the stock over the whole stroke":"Crossbar stays below the stock over the whole stroke","screw eye misses every through-bolt":"Screw eye misses every through-bolt","fired claw stays open (sear on round lobe, no closing push)":"Nothing can push a fired claw shut","bolt and draw hook run between the claws":"Bolt and draw hook run between the claws","frame below string plane":"Frame stays below the rope","axle nut and washer below the rope":"Axle nut and washer stay below the rope","pocket holds every moving part with clearance":"Pocket clears every moving part by 2 mm or more","pocket can be routed with a 1/2\" pattern bit (no corner tighter than the bit)":"Pocket has no corner tighter than a ½″ bit","mount bolts in solid wood (>= 10 mm from the pocket, inside the stock)":"Mount bolts land in solid wood, clear of the pocket","stop sleeves sit inside the pocket":"Stop spacers sit inside the pocket","claw-lock pin clear of the sear sweep":"Claw-lock pin clear of the sear's swing","spring recess clear of claw-lock and stop holes":"Spring recess clear of the other holes","wood left behind the pocket":"At least 15 mm of wood behind every cut","sear is self-holding (load pushes it IN)":"Rope load pushes the sear in"};
+const cn={"every hole has >= 3.5 mm of steel around it":"Every hole has at least 3.5 mm of steel round it","latched: claw/sear overlap ~0":"Latched: claw and sear touch without overlap","latched: claw clear of stop sleeves":"Latched claw clear of both stops","latched: sear clear of sleeves":"Sear clear of both stops","release: sear rotation needed":"Sear clears the claw's whole swing","opening sweep clear of sleeves":"Claw opens without hitting a stop early","open stop contacts claw at full open":"Rear stop catches the claw at 55°","overtravel stop contacts at -overtravel":"Overtravel stop catches at 4° past latch","sear drops fully into notch at overtravel":"Sear drops fully into the notch when cranked","release take-up small (crisp break)":"Release take-up under 0.5°, then a clean break","rope closes an open claw (hits trip finger)":"Rope coming back hits the trip finger and closes the claw","return spring pulls both sears in over the whole trigger stroke":"Return spring pulls both sears in over the whole trigger stroke","return spring runs clear below the stock":"Return spring runs clear below the stock","crossbar stays below the stock over the whole stroke":"Crossbar stays below the stock over the whole stroke","screw eye misses every through-bolt":"Screw eye misses every through-bolt","fired claw pushed open by the sear on the spiral lobe (no claw spring needed)":"The sear, on its spiral lobe, holds a fired claw open","bolt and draw hook run between the claws":"Bolt and draw hook run between the claws","frame below string plane":"Frame stays below the rope","axle nut and washer below the rope":"Axle nut and washer stay below the rope","pocket holds every moving part with clearance":"Pocket clears every moving part by 2 mm or more","pocket can be routed with a 1/2\" pattern bit (no corner tighter than the bit)":"Pocket has no corner tighter than a ½″ bit","mount bolts in solid wood (>= 10 mm from the pocket, inside the stock)":"Mount bolts land in solid wood, clear of the pocket","stop sleeves sit inside the pocket":"Stop spacers sit inside the pocket","claw-lock pin clear of the sear sweep":"Claw-lock pin clear of the sear's swing","wood left behind the pocket":"At least 15 mm of wood behind every cut","sear is self-holding (load pushes it IN)":"Rope load pushes the sear in"};
 $('chk').innerHTML=D.checks.filter(c=>cn[c.name]).map(c=>`<div><span class="ok">${c.ok?'Pass':'Fail'}</span> ${cn[c.name]}</div>`).join('');
 }
 

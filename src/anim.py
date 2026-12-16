@@ -54,7 +54,7 @@ def release(u):
     rx = ROPE0 + 230 * u ** 1.4
     return (a, b, rx, rx + 6.6, 0, False, "Sear lets go: the rope throws the claw open")
 add(9, release, 55)
-add(1, lambda u: (open_angle, ride_at(open_angle), 400, None, 0, False, "Fired. The torsion spring holds the claw open"), 1100)
+add(1, lambda u: (open_angle, ride_at(open_angle), 400, None, 0, False, "Fired. The sear's spiral lobe holds the claw open"), 1100)
 x_open = rope_contact_x(open_angle)
 add(9, lambda u: (open_angle, ride_at(open_angle), 140 + (x_open - 140) * ease(u), None, 0, True,
                   "Crank back: the draw hook pulls the rope in"))
@@ -91,14 +91,10 @@ def render(a, b, rx, bx, pin, hook, cap):
     # bolt between the two claws (this claw is the near one, drawn over it)
     if bx is not None:
         ax.add_patch(Rectangle((bx, h - bolt_d / 2), 150, bolt_d, fc=C["pex"], ec="#9a7a00", lw=0.6, alpha=0.9))
-    # torsion spring in its recess behind the claw
-    ax.add_patch(Circle((0, 0), recess_d / 2, fc="none", ec=C["woodE"], lw=0.8, ls=(0, (2, 1.5))))
     ax.add_patch(patch(rot_claw(claw, a), fc=C["steel"], ec=C["steelE"], lw=0.8))
     ax.add_patch(patch(rot_sear(sear, b), fc=C["steelD"], ec=C["steelE"], lw=0.8))
     ax.add_patch(Circle((0, 0), axle_d / 2, fc=C["steelE"]))
     ax.add_patch(Circle(SP, pin_d / 2, fc=C["steelE"]))
-    ax.add_patch(Circle((0, 0), tor_D / 2, fc="none", ec=C["ink"], lw=1.3, ls=(0, (2, 1.2)), zorder=4))
-    lg = rot_claw(Point(LEG), a); ax.add_patch(Circle((lg.x, lg.y), 1.6, fc=C["ink"], zorder=4))
     cbp = rot_sear(Point(crossbar), b); ax.add_patch(Circle((cbp.x, cbp.y), tube_r, fc=C["steelE"], zorder=4))
     ax.add_patch(Circle((rx, h), string_d / 2, fc=C["rope"], ec=C["steelE"], lw=0.6, zorder=5))
     # trigger-return spring under the stock: arm -> screw eye
@@ -118,7 +114,7 @@ def render(a, b, rx, bx, pin, hook, cap):
             ax.plot([CL[0] - 7, CL[0] - 3], [CL[1] + 19, CL[1] + 4], color=C["red"], lw=0.8)
     for txt, xy, ha in [("claw", (24, 56), "left"), ("sear", (SP[0] - 16, SP[1] + 2), "right"),
                         ("trigger arm", (SP[0] + 16, SP[1] - 118), "left"), ("crossbar", (ab.x + 10, ab.y - 4), "left"), ("lanyard", (ab.x - 40, ab.y - 16), "center"),
-                        ("stock", (XR - 30, y_bot + 12), "center"), ("torsion spring", (16, -14), "left"), ("side pocket", (PX0 + 6, y_bot + 6), "left")]:
+                        ("stock", (XR - 30, y_bot + 12), "center"), ("side pocket", (PX0 + 6, y_bot + 6), "left")]:
         ax.text(*xy, txt, fontsize=9, ha=ha, color=C["ink"])
     fig.text(0.03, 1 - 14 / (YT - YB + 28), cap, fontsize=13, weight="bold", color=C["ink"], va="center")
     buf = io.BytesIO(); fig.savefig(buf, format="png", facecolor=C["bg"]); plt.close(fig)

@@ -153,15 +153,9 @@ pk_lo, pk_hi = yrange_at_x0(pocket)
 for x0, w, cls in [(-W2, board_t, "wood hatch"), (-W2 + board_t, ply_t, "wood"), (W2 - board_t, board_t, "wood hatch")]:
     sec.append(f'<rect x="{x0:.2f}" y="{sy2(y_top):.2f}" width="{w:.2f}" height="{stock_d:.2f}" class="{cls}"/>')
 for sgn in (1, -1):
-    # pocket (full height of the cut at the axle) and the torsion-spring recess around the axle
+    # pocket (full height of the cut at the axle)
     xa, xb = sgn * W2, sgn * z_floor
     sec.append(f'<rect x="{min(xa,xb):.2f}" y="{sy2(pk_hi):.2f}" width="{pocket_d:.2f}" height="{pk_hi-pk_lo:.2f}" class="void"/>')
-    xa, xb = sgn * z_floor, sgn * (z_floor - recess_dp)
-    sec.append(f'<rect x="{min(xa,xb):.2f}" y="{sy2(recess_d/2):.2f}" width="{recess_dp:.2f}" height="{recess_d:.2f}" class="void"/>')
-    # torsion spring coils
-    for k in range(tor_coils):
-        xk = sgn * (z_floor - 1.0 - k * tor_wire * 1.05)
-        sec.append(f'<circle cx="{xk:.2f}" cy="{-tor_D/2:.2f}" r="{tor_wire/2+.15:.2f}" class="springc"/><circle cx="{xk:.2f}" cy="{tor_D/2:.2f}" r="{tor_wire/2+.15:.2f}" class="springc"/>')
 f_lo, f_hi = yrange_at_x0(frame_outline)
 c_lo, c_hi = yrange_at_x0(claw_outline.difference(throat))
 for sgn in (1, -1):
@@ -190,7 +184,6 @@ sec += [
     lab(60, sy2(h), 64, -48, "½″ rope", "start"),
     lab(-z_c, sy2(front_tip - 5), -48, -78, "claw, 2 × ⅛″, one per side", "end"),
     lab(W2 + frame_t/2, sy2(f_lo + 30), 62, -10, "frame plate, 2 × ⅛″ (pocket lid)"),
-    lab(-(z_floor - 3), sy2(-tor_D/2), -66, 44, "torsion spring in 1⅜″ recess", "end"),
     lab(0, sy2(y_top - 90), 22, 112, "solid: 2×6 | ¾″ ply | 2×6"),
     lab(L_ax + 8, 10, 62, 28, "⅝″ Grade 8 axle"),
     lab(-(W2 - washer/2), 9, -62, 24, "1⁄32″ washer", "end"),
@@ -198,7 +191,7 @@ sec += [
 ]
 sec.append(f'<line x1="{-gap/2}" x2="{gap/2}" y1="{sy2(-24)}" y2="{sy2(-24)}" class="dim" marker-start="url(#ar2)" marker-end="url(#ar2)"/>' + T(0, sy2(-24) - 2, f"{gap:.0f} mm between claws", size=4.4))
 sec.append(f'<line x1="{-W2-frame_t}" x2="{W2+frame_t}" y1="{sy2(y_bot) + 12}" y2="{sy2(y_bot) + 12}" class="dim" marker-start="url(#ar2)" marker-end="url(#ar2)"/>' + T(0, sy2(y_bot) + 9.5, f"{(stock_w+2*frame_t)*mm:.2f}″ (4¼″) over the plates", size=4.4))
-section = f'''<svg viewBox="-135 -92 270 {sy2(y_bot)+28+92:.0f}" class="sect" role="img" aria-label="Section through the claw axle looking toward the prod: the solid laminated stock with a shallow pocket in each face, a claw in each pocket with a torsion spring in a recess behind it, steel frame plates bolted over the pockets, the 5/8 inch axle across everything, and the PEX bolt riding on top between the claws against the rope.">
+section = f'''<svg viewBox="-135 -92 270 {sy2(y_bot)+28+92:.0f}" class="sect" role="img" aria-label="Section through the claw axle looking toward the prod: the solid laminated stock with a shallow pocket in each face, a claw in each pocket, steel frame plates bolted over the pockets, the 5/8 inch axle across everything, and the PEX bolt riding on top between the claws against the rope.">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="currentColor"/></marker>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--grain)" stroke-width="1.2"/></pattern></defs>
 {T(0, -84, "Section A–A through the claw axle, looking toward the prod", size=5.4, cls='font-weight="600"')}

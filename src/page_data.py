@@ -37,7 +37,7 @@ for key, a, b, pins, sx in [
     arm_end = rot_sear(Point(arm_bot[0], arm_bot[1] + 30), b)
     sear_lbl = rot_sear(Point(SP[0] - 2, SP[1] + 20), b)
     states[key] = {
-        "claw": sp(cl), "cb": [round(cb.x, 1), round(-cb.y, 1)], "leg": [round(rot_claw(Point(LEG), a).x, 1), round(-rot_claw(Point(LEG), a).y, 1)],
+        "claw": sp(cl), "cb": [round(cb.x, 1), round(-cb.y, 1)],
         "ret": [[round(ret_state(b)[0][0], 1), round(-ret_state(b)[0][1], 1)], [round(ret_eye[0], 1), round(-ret_eye[1], 1)]],
         "sear": sp(se), "pins": pins, "sx": sx,
         "lab": {"claw": [round(finger.x, 1), round(-finger.y, 1)],
@@ -51,7 +51,6 @@ data = {
               {"S1": S1, "S2": S2}.items()},
     "mounts": [[round(m[0], 1), round(-m[1], 1)] for m in (M1, M2, M3, M4)],
     "stock": [round(-y_top, 1), round(-y_bot, 1)], "pocket": sp(pocket), "pk": [round(PX0, 1), round(PX1, 1)],
-    "recess": round(recess_d / 2, 2), "tor": round(tor_D / 2, 2),
     "tr": tube_r, "SP": [round(SP[0], 1), round(-SP[1], 1)],
     "CL": [round(CL[0], 1), round(-CL[1], 1)],
     "plates": {"claw": sp(claw, 0.08), "sear": sp(sear, 0.08), "frame": sp(frame, 0.08)},
