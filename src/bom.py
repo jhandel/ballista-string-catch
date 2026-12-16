@@ -20,10 +20,10 @@ SECTIONS = [
    "1/2″-13 × 5-1/2″ Grade 8 hex bolts, 4-pack, with flat washers and nylon lock nuts", "https://www.amazon.com/Grade-Bolts-4-Pack-Washers-Nylon/dp/B0GR75BX17", "2 packs", "",
    "Sear pivot and the 4 mount bolts, with 3 spare. Grade 8 on the mounts is an upgrade. The nylocs and flat washers in the packs cover all five; the flat washers go on the pivot.",
    "Grade 8, pack of 10 (add nylocs)", "https://www.amazon.com/Hard-Find-Fastener-014973253660-Piece-10/dp/B008RNST0A"),
-  ("12", "5/16″-18 × 5½″ hex bolt", "2",
-   "5/16-18 × 5-1/2 Grade 5 hex head cap screws, partial thread, 2 pieces", "https://www.amazon.com/Pieces-16-18x5-1-Screws-Partial-Threads/dp/B09PPTY2L8", "1", "",
-   "Open stop and overtravel stop.",
-   "20-pack, fully threaded", "https://www.amazon.com/Fully-Threaded-Grade-Plated-Quantity/dp/B07GT8ZX7C"),
+  ("12", "5/16″-18 × 5″ hex bolt", "2",
+   "Hex cap screws, Grade 5, zinc, 5/16″-18 × 5″, partial thread, 25", "https://www.amazon.com/Hex-Cap-Screws-Grade-Zinc/dp/B01AZW558O", "1", "",
+   "Open stop and overtravel stop. 5″ leaves about ¼″ past the nyloc. Partly or fully threaded both work here, since nothing pivots on it. Common at Home Depot and Lowe's too.",
+   "Grade 5, black oxide, 25-pack", "https://www.amazon.com/Coarse-Thread-Grade-Medium-Carbon/dp/B07CVNGN5Y"),
   ("13", "5/16″-18 × 4½″ hex bolt", "1",
    "5/16-18 × 4-1/2 hex head bolt, Grade 5, zinc", "https://www.amazon.com/16-18-Head-Bolt-Grade-Zinc/dp/B002YP17KQ", "1", "",
    "Crossbar.",
@@ -124,7 +124,51 @@ NOT_AMAZON = [
  ("3D-printed jigs", "The router template and drill guide blocks (STL in docs/files/). Print them yourself or through a print service; the template needs a 250 × 210 mm bed, or use the paper template on MDF.", []),
 ]
 
-COLS = ["section", "part_no", "design_spec", "qty_needed", "work", "amazon_listing", "url", "packs_to_buy", "notes", "alternative", "alternative_url"]
+# Where to buy: (key, note). Keys: store = Home Depot / Lowe's shelf item; check = sometimes in store, look first;
+# amazon = order it; auto = auto-parts store. Matched on the start of the design spec. Store stock wasn't checked.
+WHERE = {
+ "⅝″-11 × 5½″": ("amazon", "Stores don't list ⅝″-11 Grade 8 at 5½″. Home Depot has Grade 8 ⅝″-18 × 5½″ (fine thread); that works as the axle with a ⅝″-18 nyloc."),
+ "½″-13 × 5½″": ("check", "Grade 5 at 5½″ is common in store and fine for the mounts. Grade 8 at 5½″ wasn't found in store, so order the pivot bolt if they don't have it."),
+ "5/16″-18 × 5″": ("store", ""),
+ "5/16″-18 × 4½″": ("store", ""),
+ "⅝″-11 nylon": ("store", "Match the thread to your axle bolt: ⅝″-18 if you use the fine-thread store bolt."),
+ "5/16″-18 nylon": ("store", ""),
+ "⅝″ SAE": ("store", ""),
+ "½″ × 1½″": ("store", ""),
+ "5/16″ SAE": ("store", ""),
+ "³⁄₁₆″ × ¼″": ("store", "Home Depot has Prime-Line ³⁄₁₆″ × 1″; cut ¼″ pieces from them."),
+ "Thrust washer about 1⁄32″ thick, ⅝″": ("amazon", "Lowe's Hillman ⅝″ × 1″ × 18 ga machine bushing is a tight backup: 1.2 mm leaves about 0.4 mm in the pocket."),
+ "Thrust washer about 1⁄32″ thick, ½″": ("amazon", "A thin Hillman ½″ machine bushing at Lowe's would also do."),
+ "½″ OD × 5/16″ ID": ("amazon", "Not in either store at this size."),
+ "⅜″ ball-lock": ("amazon", "Store pins top out around 2¾″ grip."),
+ "Red flag": ("amazon", "Or red flagging tape from the store."),
+ "Torsion spring": ("amazon", "Or a hobby shop; Lowe's carries K&S wire but 0.047″ wasn't listed."),
+ "Extension spring": ("store", "Home Depot's Everbilt 4-pack includes a ⅝″ × 6½″ spring, the same size. Check it by hand: stretched to about 8⅜″ it should take under 3 lb."),
+ "¼″ screw eye": ("store", ""),
+ "Lanyard": ("store", ""),
+ "Molybdenum": ("auto", "Sold as moly assembly lube."),
+ "⅝″ drill bit": ("store", ""),
+ "1⅜″ Forstner": ("store", ""),
+ "½″ top-bearing": ("store", "Home Depot has the Diablo DR50102."),
+ "⅜″ × 6″": ("check", "Aircraft-length bits are sometimes in store."),
+ "⅜″ chucking reamer": ("amazon", ""),
+ "½″ and ⅝″ hardwood": ("store", ""),
+ "Double-sided": ("store", ""),
+}
+WHERE_LABEL = {"store": "Store", "check": "Store (check)", "amazon": "Amazon", "auto": "Auto parts"}
+
+
+def where(need):
+    k = [k for k in WHERE if need.startswith(k)]
+    assert len(k) == 1, (need, k)
+    return WHERE[k[0]]
+
+
+def amazon_list():
+    return [(no, need, title, url) for sec, no, need, q, title, url, buy, work, notes, at, au in rows() if where(need)[0] == "amazon"]
+
+
+COLS = ["section", "part_no", "design_spec", "qty_needed", "where_to_buy", "where_note", "work", "amazon_listing", "url", "packs_to_buy", "notes", "alternative", "alternative_url"]
 
 
 def rows():
@@ -137,7 +181,8 @@ def write_csv(path):
     with open(path, "w", newline="") as f:
         w = csv.writer(f); w.writerow(COLS)
         for sec, no, need, q, title, url, buy, work, notes, at, au in rows():
-            w.writerow([sec, no, need, q, work, title, url, buy, notes, at, au])
+            wk, wn = where(need)
+            w.writerow([sec, no, need, q, WHERE_LABEL[wk], wn, work, title, url, buy, notes, at, au])
 
 
 def md():
@@ -147,12 +192,18 @@ def md():
          "Part numbers match the [parts list](README.md#parts), the exploded view and the 3D model. Spreadsheet: [bom.csv](bom.csv).", "",
          f"Links were found by Amazon search on {CHECKED}. Amazon doesn't allow automated page checks, so stock and prices weren't confirmed: "
          "check size, grade and pack quantity on each page before you order. Where a second listing is given, it is a fallback if the first is gone.", "",
-         "Parts marked in **Work** need a small job before assembly: cutting, winding or moving a hole. Everything else goes in as bought.", ""]
+         "Parts marked in **Work** need a small job before assembly: cutting, winding or moving a hole. Everything else goes in as bought.", "",
+         "**Where** says what you can pick up at Home Depot or Lowe's (*Store*), what is sometimes there (*Store (check)*), "
+         "and what to order (*Amazon*). Store stock varies, so call or check the store's site first.", "",
+         "### Order from Amazon first", "", "Everything else is in a hardware store or an auto-parts store.", ""]
+    o += [f"- {('#' + no + ' ') if no else ''}{need}: [{title}]({url})" for no, need, title, url in amazon_list()]
+    o += [""]
     for sec, intro, items in SECTIONS:
-        o += [f"## {sec}", "", intro, "", "| Part # | What the design needs | Need | Amazon listing | Buy | Work | Notes |", "|---|---|---:|---|---:|---|---|"]
+        o += [f"## {sec}", "", intro, "", "| Part # | What the design needs | Need | Where | Amazon listing | Buy | Work | Notes |", "|---|---|---:|---|---|---:|---|---|"]
         for no, need, q, title, url, buy, work, notes, at, au in items:
-            n = notes + (f" Fallback: [{at}]({au})." if au else "")
-            o.append(f"| {no} | {need} | {q} | [{title}]({url}) | {buy} | {('**' + work + '**') if work else ''} | {n} |")
+            wk, wn = where(need)
+            n = notes + (f" Fallback: [{at}]({au})." if au else "") + (f" *Where:* {wn}" if wn else "")
+            o.append(f"| {no} | {need} | {q} | **{WHERE_LABEL[wk]}** | [{title}]({url}) | {buy} | {('**' + work + '**') if work else ''} | {n} |")
         o.append("")
     o += ["## Not from Amazon", ""]
     for what, text, links in NOT_AMAZON:
@@ -170,15 +221,20 @@ def a(t, u):
 
 
 def section_html():
-    o = []
+    o = ['<div class="amz"><h3>Order these from Amazon first</h3><p class="note">Everything else is a Home Depot or Lowe\'s shelf item (or an auto-parts store, for the moly paste). '
+         'Each row below says where; store stock varies, so check before you drive.</p><ul>']
+    o += [f"<li>{('<b>#' + e(no) + '</b> ') if no else ''}{e(need)}: {a(title, url)}</li>" for no, need, title, url in amazon_list()]
+    o.append("</ul></div>")
     for sec, intro, items in SECTIONS:
         o.append(f'<h3>{e(sec)}</h3><p class="note">{e(intro)}</p><div class="scroll"><table class="bom"><thead><tr>'
-                 '<th>#</th><th>What you need</th><th class="n">Need</th><th>Order</th><th class="n">Buy</th></tr></thead><tbody>')
+                 '<th>#</th><th>What you need</th><th class="n">Need</th><th>Where</th><th>Amazon</th><th class="n">Buy</th></tr></thead><tbody>')
         for no, need, q, title, url, buy, work, notes, at, au in items:
             w = f'<span class="work">{e(work)}</span> ' if work else ""
             alt = f'<br><small>Fallback: {a(at, au)}</small>' if au else ""
+            wk, wn = where(need)
+            wh = f'<span class="where w-{wk}">{WHERE_LABEL[wk]}</span>' + (f'<small>{e(wn)}</small>' if wn else "")
             o.append(f'<tr><td class="no">{e(no)}</td><td><b>{e(need)}</b><small>{w}{e(notes)}</small></td>'
-                     f'<td class="n">{e(q)}</td><td>{a(title, url)}{alt}</td><td class="n">{e(buy)}</td></tr>')
+                     f'<td class="n">{e(q)}</td><td>{wh}</td><td>{a(title, url)}{alt}</td><td class="n">{e(buy)}</td></tr>')
         o.append("</tbody></table></div>")
     o.append('<h3>Not from Amazon</h3><ul class="bomx">')
     for what, text, links in NOT_AMAZON:
@@ -195,4 +251,5 @@ if __name__ == "__main__":
     open("out/bom_section.html", "w").write(section_html())
     n = sum(1 for _ in rows())
     assert all(re.match(r"https://(www\.)?amazon\.com/", r[5]) for r in rows())
+    for r in rows(): where(r[2])
     print(n, "rows")

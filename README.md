@@ -74,7 +74,7 @@ Every part the string load passes through is flat steel cut from ⅛″ sheet an
 | 9 | Claw axle, ⅝″-11 × 5½″ Grade 8 | 1 |
 | 10 | Sear pivot, ½″-13 × 5½″ Grade 8 | 1 |
 | 11 | Mount bolt, ½″-13 × 5½″ Grade 5, large washers | 4 |
-| 12 | Stop bolt, 5/16″-18 × 5½″ | 2 |
+| 12 | Stop bolt, 5/16″-18 × 5″ | 2 |
 | 13 | Crossbar bolt, 5/16″-18 × 4½″ | 1 |
 | 14 | Crossbar tube, ½″ OD × 81 mm (3³⁄₁₆″) | 1 |
 | 15 | Claw-lock ball-lock pin, ⅜″, at least 4¼″ grip (4½″ is common), red flag | 1 |

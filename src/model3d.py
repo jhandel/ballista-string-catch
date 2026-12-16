@@ -212,8 +212,8 @@ BOLTS = [
     ("pivot", SP, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.0625 * IN, "g8", "Sear pivot ½″-13 × 5½″ Grade 8", 10),
 ] + [(f"mount{i + 1}", m, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.5 * IN, "g5", f"Mount bolt ½″-13 × 5½″ Grade 5 (M{i + 1})", 11)
      for i, m in enumerate((M1, M2, M3, M4))] + [
-    ("stop1", S1, 5 / 16 * IN, 5.5 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5½″ (overtravel)", 12),
-    ("stop2", S2, 5 / 16 * IN, 5.5 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5½″ (open)", 12),
+    ("stop1", S1, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (overtravel)", 12),
+    ("stop2", S2, 5 / 16 * IN, 5.0 * IN, 0.5 * IN, 5.2, 8.5, 0.6875 * IN, "zinc", "Stop bolt 5/16″-18 × 5″ (open)", 12),
 ]
 z_fr_out_exp = FR[1] + E["fr_out"]                    # outer face of the exploded near frame plate
 for key, c, d, L, af, hh, nh, wod, col, label, num in BOLTS:
