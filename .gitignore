@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+src/out/
+src/index.html

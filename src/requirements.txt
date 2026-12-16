@@ -1,0 +1,8 @@
+shapely
+ezdxf
+matplotlib
+pillow
+numpy
+trimesh
+# 3D model and STEP export (model3d.py, interference3d.py) only:
+cadquery
