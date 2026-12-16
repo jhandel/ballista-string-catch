@@ -85,6 +85,8 @@ Every part the string load passes through is flat steel cut from ⅛″ sheet an
 
 Cut each DXF (millimetres) **four times**: two layers for each side.
 
+**Buying the hardware:** [BOM.md](BOM.md) lists an Amazon listing for every off-the-shelf part, with quantities and notes on the few that need cutting or winding ([bom.csv](bom.csv) for a spreadsheet).
+
 ## Files
 
 | File | What it is |
@@ -93,6 +95,7 @@ Cut each DXF (millimetres) **four times**: two layers for each side.
 | [catch_exploded.step](docs/files/catch_exploded.step) | The same parts pulled apart along the bolt axes |
 | [catch_exploded.glb](docs/files/catch_exploded.glb) | Exploded model for any glTF viewer (Windows 3D Viewer, Blender, phone AR) |
 | [steel_*_x4.dxf](docs/files/) | Laser-cut outlines for the three plates, in mm |
+| [BOM.md](BOM.md) | Amazon shopping list for every off-the-shelf part |
 | [stock_templates_print_at_100pct.pdf](docs/files/stock_templates_print_at_100pct.pdf) | Full-size drilling and pocket templates for US Letter. Print at 100% and check the scale bars. |
 | [jig_pocket_router_template.stl](docs/files/jig_pocket_router_template.stl) | 3D-printed router template for the side pockets (245 × 204 × 12.7 mm; needs a 250 × 210 mm bed). Flip it for the other face. |
 | [jig_drill_guides.stl](docs/files/jig_drill_guides.stl) | Drill guide blocks for ⅝″, ½″ and 5/16″ holes through 3¾″ of wood |
@@ -150,7 +153,7 @@ Clamp scrap blocks where the pocket runs out through the top and bottom edges to
 
   Then bolt the crossbar through the bottoms of both arms, with its tube between them.
 - **Torsion spring:** put the claw at full open with one leg in its small hole. Wind the other leg about 100° in the closing direction and drill a ⅛″ hole where it lands. The left and right springs are opposite hands.
-- **Return spring:** run it from the middle of the crossbar tube to the screw eye, with the eye about ⅝″ below the wood.
+- **Return spring:** run it from the middle of the crossbar tube to the screw eye, with the eye about ⅝″ below the wood. If you use the 6½″ stock spring from the [BOM](BOM.md), drill the screw-eye pilot ¾″ further forward than the template, 4 17/32″ ahead of the axle line.
 - **Tighten everything.** The moving plates float in their pockets with about 1⁄32″ to spare. If a claw binds, that pocket is shallow: shim the frame plate or take a light pass off the floor.
 - **Lubricate:** moly paste on the claw faces, sear noses and both pivots.
 
