@@ -116,8 +116,10 @@ SECTIONS = [
 ]
 
 NOT_AMAZON = [
- ("Steel plates", "The three DXFs in docs/files/, each cut four times from ⅛″ (0.125″) sheet: A36 or other mild steel for the frame plates, 4130 for the claws and sears (mild steel is fine for a prototype claw). Upload the DXFs to an online laser cutter such as SendCutSend, which lists 4130 at 0.125″.",
-  [("SendCutSend 4130 chromoly", "https://sendcutsend.com/materials/4130-chromoly/"), ("SendCutSend materials", "https://sendcutsend.com/materials/")]),
+ ("Steel plates", "Cut at home on the laser from the three DXFs in docs/files/ (millimetres), each four times from ⅛″ (0.125″) sheet. Sheet: about 12″ × 18″ of 4130 for the four claw and four sear layers, and about 12″ × 24″ of A36 or other mild steel for the four frame plates, each with room for a test cut. Mild steel is fine for a first, prototype claw. "
+  "Suggestions for the cut: (1) cut a test coupon with a ⅝″ and a ½″ hole first and check the bolts slide in, adjusting kerf compensation if they don't; "
+  "(2) nitrogen or air assist leaves a clean edge, while oxygen leaves oxide scale that must come off the claw notch, sear nose and holes before you stone them, because scale flakes under load; "
+  "(3) knock the dross off the underside so each pair of layers sits dead flat; (4) number the layers as they come off the bed and keep each pair facing the same way.", []),
  ("Stock", "Two 2×6s and a strip of ¾″ plywood, laminated to 3¾″ × 5½″: a lumber yard or home centre.", []),
  ("3D-printed jigs", "The router template and drill guide blocks (STL in docs/files/). Print them yourself or through a print service; the template needs a 250 × 210 mm bed, or use the paper template on MDF.", []),
 ]

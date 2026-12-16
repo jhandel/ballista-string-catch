@@ -107,7 +107,7 @@ The 3D model was checked for clashes, assembled and exploded. Every pair of part
 
 ### Steel
 
-- Cut each DXF four times from ⅛″ sheet. The claw and sear outlines are the mechanism: don't let the shop "clean them up".
+- Cut each DXF four times from ⅛″ sheet. The claw and sear outlines are the mechanism: cut them exactly as drawn, with no smoothing or simplifying in the laser software. Sheet sizes and laser suggestions are in the [BOM](BOM.md#not-from-amazon).
 - Make each pair of layers act as one. Line the two layers up on a bolt through the axle or pivot hole, clamp them, and press in the roll pins. File any proud pin end flush, because there is only 1⁄32″ to spare each side in the pocket. Then file and stone the claw's notch, engagement face and throat, and the sear nose, as a pair. They should be flat and flush across both layers and square to the plate. If one layer stands 0.1 mm proud, it takes nearly all the load. Don't weld the layers, because welding warps them.
 - Round every edge the rope touches (throat, holding finger, trip finger) to about ⅛″ radius and polish it.
 - The claw-lock hole is cut at 8 mm on purpose. Assemble, latch both claws, then drill and ream ⅜″ through both frame plates, both claws and the stock in one pass.
