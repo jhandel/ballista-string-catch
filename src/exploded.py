@@ -74,7 +74,7 @@ def zr(key, side):
 
 stock_x0, stock_x1 = -222.0, 142.0
 B = dict(  # fastener columns: centre, shank dia, length, head across-flats, head h, nut h, washer OD, label
-    axle=((0, 0), 15.875, 139.7, 23.8, 10.0, 17.5, 33.3),
+    axle=((0, 0), 12.7, 139.7, 19.05, 8.0, 15.0, 27.0),
     pivot=(SP, 12.7, 139.7, 19.05, 8.0, 15.0, 27.0),
     m1=(M1, 12.7, 139.7, 19.05, 8.0, 15.0, 38.1), m2=(M2, 12.7, 139.7, 19.05, 8.0, 15.0, 38.1),
     m3=(M3, 12.7, 139.7, 19.05, 8.0, 15.0, 38.1), m4=(M4, 12.7, 139.7, 19.05, 8.0, 15.0, 38.1),
@@ -115,7 +115,7 @@ def stock():
     out.append(f'<path d="{path(proj(opening, ZS))}" fill="#8c6a3c" stroke="none"/>')                 # pocket walls
     flo = proj(opening, z_floor).intersection(proj(opening, ZS))
     out.append(f'<path d="{path(flo)}" fill="#c9a56b" stroke="#7a5a2e" stroke-width=".35"/>')          # pocket floor
-    for c, d in [((0, 0), 15.875), (SP, 12.7), (S1, 7.94), (S2, 7.94), (CL, 9.5)]:
+    for c, d in [((0, 0), 12.7), (SP, 12.7), (S1, 7.94), (S2, 7.94), (CL, 9.5)]:
         out.append(f'<path d="{path(proj(Point(c).buffer(d / 2, resolution=24), z_floor))}" fill="#3b2f20"/>')
     out.append(f'<path d="{path(f)}" fill="#ead5aa" stroke="#8a6a3a" stroke-width=".5" fill-rule="evenodd"/>')
     for m in (M1, M2, M3, M4):
@@ -202,9 +202,9 @@ PARTS = [
     (3, "Claw layer, ⅛″ steel", "4"),
     (4, "Sear and trigger-arm layer, ⅛″ steel", "4"),
     (5, "Roll pin, ³⁄₁₆″ × ¼″", "10"),
-    (6, "Thrust washer, 1⁄32″: ⅝″ ID and ½″ ID", "2 + 2"),
+    (6, "Thrust washer, 1⁄32″, ½″ ID (axle and pivot)", "4"),
     (7, "Stop spacer, ½″ OD × 5⁄16″ steel", "4"),
-    (8, "Claw axle, ⅝″-11 × 5½″ Grade 8", "1"),
+    (8, "Claw axle, ½″-13 × 5½″ Grade 8", "1"),
     (9, "Sear pivot, ½″-13 × 5½″ Grade 8", "1"),
     (10, "Mount bolt, ½″-13 × 5½″ Grade 5, large washers", "4"),
     (11, "Stop bolt, 5/16″-18 × 5″", "2"),

@@ -54,7 +54,7 @@ def both(mm):
 
 # ------------------------------------------------------------------ holes through the stock (side faces)
 H = [  # key, label, centre, drill (mm), drill text, note
-    ("A", "Claw axle", frame_holes["axle"][0], 15.875, "5/8″", "through"),
+    ("A", "Claw axle", frame_holes["axle"][0], 12.7, "1/2″", "through"),
     ("P", "Sear pivot", frame_holes["sear_pivot"][0], 12.7, "1/2″", "through"),
     ("S1", "Overtravel stop", frame_holes["stop_over"][0], 7.94, "5/16″", "through"),
     ("S2", "Open stop", frame_holes["stop_open"][0], 7.94, "5/16″", "through"),
@@ -198,7 +198,7 @@ def side_template(pdf, mirror):
 STEPS = [
     "1  Square the axle line around all four faces.",
     "2  Hook the drill plate's lip over the top on side A, V notches on\n    the axle line. Clamp it through the CLAMP pads; scrap board on side B.",
-    "3  Drill all eight holes straight through from side A with 6″ bits,\n    each the size stamped by its bore (5/8″ A, 1/2″ P M1-M4, 5/16″ S1 S2).",
+    "3  Drill all eight holes straight through from side A with 6″ bits,\n    each the size stamped by its bore (1/2″ A P M1-M4, 5/16″ S1 S2).",
     "4  Tape the router template to face A and pin it with 1/2″ dowels\n    through M1-M4. Rout the pocket 5/16″ deep in two passes with\n    a 1/2″ top-bearing pattern bit.",
     "5  Turn the template over, pin it to the other face the same way,\n    rout the second pocket.",
     "6  Screw eye in the bottom centreline. L at assembly.",
@@ -282,7 +282,7 @@ def jig_page(pdf):
         "One-piece drill plate (all eight through holes)",
         "• Square the axle line round the stock. Hook the lip over the top face, set both V notches on the line, and clamp the two CLAMP pads from",
         "   the bottom edge with a scrap backer on the far face. Run each bit through its bore by hand once first: printed holes come out a hair small.",
-        "• Each bore is a 25 mm guide. Drill straight through from side A with 6″ bits (5/16″, 1/2″, 5/8″); clear chips every 25 mm or so. Plate stays on.",
+        "• Each bore is a 25 mm guide. Drill straight through from side A with 6″ bits (5/16″ and 1/2″); clear chips every 25 mm or so. Plate stays on.",
     ]
     y = 0.36
     for n_ in notes:

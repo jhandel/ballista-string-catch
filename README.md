@@ -52,10 +52,12 @@ Stress at 1,000 lbf, against A36 plate (250 MPa) and Grade 8 bolts (896 MPa), ig
 |---|---:|---:|
 | Sear face contact | 17 MPa | 15× |
 | Claw holding finger, bending | 75 MPa | 3.3× |
-| Axle hole bearing, claw and frame plates | 32 MPa | 7.8× |
+| Axle hole bearing, claw and frame plates | 40 MPa | 6.2× |
 | Claw-lock pin shear, if the sear failed | 30 MPa | 8.3× |
-| ⅝″ axle bending | 59 MPa | 15× |
+| ½″ axle bending | 115 MPa | 7.8× |
 | ½″ sear pivot bending | 39 MPa | 23× |
+
+The ½″ Grade 8 axle runs in double shear, good for about 25,500 lbf: over 17 times the 1,454 lbf axle load at 1,000 lbf of string.
 
 ## Parts
 
@@ -68,9 +70,9 @@ Every part the string load passes through is flat steel cut from ⅛″ sheet an
 | 3 | Claw layer, ⅛″ 4130; mild steel is fine for a prototype ([DXF](docs/files/steel_claw_plate_eighth_inch_x4.dxf)) | 4 |
 | 4 | Sear and trigger-arm layer, ⅛″ 4130 ([DXF](docs/files/steel_sear_trigger_plate_eighth_inch_x4.dxf)) | 4 |
 | 5 | Roll pin, ³⁄₁₆″ × ¼″ (2 per claw, 3 per sear) | 10 |
-| 6 | Thrust washer, about 1⁄32″ steel shim: ⅝″ ID and ½″ ID | 2 + 2 |
+| 6 | Thrust washer, about 1⁄32″ steel shim, ½″ ID (axle and pivot) | 4 |
 | 7 | Stop spacer, ½″ OD × 5⁄16″ steel | 4 |
-| 8 | Claw axle, ⅝″-11 × 5½″ Grade 8 | 1 |
+| 8 | Claw axle, ½″-13 × 5½″ Grade 8 | 1 |
 | 9 | Sear pivot, ½″-13 × 5½″ Grade 8 | 1 |
 | 10 | Mount bolt, ½″-13 × 5½″ Grade 5, large washers | 4 |
 | 11 | Stop bolt, 5/16″-18 × 5″ | 2 |
@@ -117,7 +119,7 @@ All dimensions are measured from the **axle line** and from the top of the stock
 
 | Hole | Drill | From axle line | Below top |
 |---|---|---|---|
-| A, claw axle | 5/8″ | on the line | 13/32″ (10.7 mm) |
+| A, claw axle | 1/2″ | on the line | 13/32″ (10.7 mm) |
 | P, sear pivot | 1/2″ | behind 2 5/8″ (66.4 mm) | 1 3/8″ (34.9 mm) |
 | S1, overtravel stop | 5/16″ | ahead 1 19/32″ (40.4 mm) | 1 23/32″ (43.4 mm) |
 | S2, open stop | 5/16″ | behind 2 1/32″ (51.9 mm) | 17/32″ (13.4 mm) |
@@ -131,7 +133,7 @@ Order of work:
 
 1. **Mark** the axle line square round all four faces.
 2. **Clamp the drill plate** on side A: lip over the top face, both V notches on the axle line, a bar clamp through each CLAMP pad from the bottom edge, and a scrap board clamped on side B behind the holes.
-3. **Drill** all eight holes straight through from side A with 6″ bits, each the size stamped beside its bore (⅝″ A; ½″ P and M1–M4; 5/16″ S1 and S2). Run each bit through its bore by hand once first, and back out to clear chips every inch or so.
+3. **Drill** all eight holes straight through from side A with 6″ bits, each the size stamped beside its bore (½″ A, P and M1–M4; 5/16″ S1 and S2). Run each bit through its bore by hand once first, and back out to clear chips every inch or so.
 4. **Rout face A.** Pin the router template with ½″ dowels through M1–M4 and add carpet tape. Use a ½″ top-bearing pattern bit 5⁄16″ deep, in two passes, clockwise round the window.
 5. **Rout face B.** Flip the template and repeat on the other face.
 6. **Finish.** Pilot and fit the screw eye. Leave L for assembly.

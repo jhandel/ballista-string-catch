@@ -185,13 +185,13 @@ sec += [
     lab(-z_c, sy2(front_tip - 5), -48, -78, "claw, 2 × ⅛″, one per side", "end"),
     lab(W2 + frame_t/2, sy2(f_lo + 30), 62, -10, "frame plate, 2 × ⅛″ (pocket lid)"),
     lab(0, sy2(y_top - 90), 22, 112, "solid: 2×6 | ¾″ ply | 2×6"),
-    lab(L_ax + 8, 10, 62, 28, "⅝″ Grade 8 axle"),
+    lab(L_ax + 8, 10, 62, 28, "½″ Grade 8 axle"),
     lab(-(W2 - washer/2), 9, -62, 24, "1⁄32″ washer", "end"),
     lab(W2 - pocket_d/2, sy2(pk_lo + 8), 62, 76, "5⁄16″ pocket"),
 ]
 sec.append(f'<line x1="{-gap/2}" x2="{gap/2}" y1="{sy2(-24)}" y2="{sy2(-24)}" class="dim" marker-start="url(#ar2)" marker-end="url(#ar2)"/>' + T(0, sy2(-24) - 2, f"{gap:.0f} mm between claws", size=4.4))
 sec.append(f'<line x1="{-W2-frame_t}" x2="{W2+frame_t}" y1="{sy2(y_bot) + 12}" y2="{sy2(y_bot) + 12}" class="dim" marker-start="url(#ar2)" marker-end="url(#ar2)"/>' + T(0, sy2(y_bot) + 9.5, f"{(stock_w+2*frame_t)*mm:.2f}″ (4¼″) over the plates", size=4.4))
-section = f'''<svg viewBox="-135 -92 270 {sy2(y_bot)+28+92:.0f}" class="sect" role="img" aria-label="Section through the claw axle looking toward the prod: the solid laminated stock with a shallow pocket in each face, a claw in each pocket, steel frame plates bolted over the pockets, the 5/8 inch axle across everything, and the PEX bolt riding on top between the claws against the rope.">
+section = f'''<svg viewBox="-135 -92 270 {sy2(y_bot)+28+92:.0f}" class="sect" role="img" aria-label="Section through the claw axle looking toward the prod: the solid laminated stock with a shallow pocket in each face, a claw in each pocket, steel frame plates bolted over the pockets, the 1/2 inch axle across everything, and the PEX bolt riding on top between the claws against the rope.">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="currentColor"/></marker>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--grain)" stroke-width="1.2"/></pattern></defs>
 {T(0, -84, "Section A–A through the claw axle, looking toward the prod", size=5.4, cls='font-weight="600"')}

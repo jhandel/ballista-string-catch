@@ -27,7 +27,7 @@ bolt_d     = 28.575      # 1" yellow PEX gas pipe, measured 1.125" OD
 t          = 6.35        # claw and sear plate thickness: two 1/8" layers stacked
 frame_t    = 6.35        # frame plate thickness: two 1/8" layers stacked (everything cut from 1/8" sheet)
 washer     = 0.8         # 1/32" nylon or brass shim washer between each moving plate and its frame plate
-h          = 25.0        # string centre height above claw axle (bolt bottom clears the 5/8" axle)
+h          = 25.0        # string centre height above claw axle (bolt bottom clears the 1/2" axle)
 throat_w   = round(string_d + 3.3, 1)   # rope flattens under load
 front_tip  = h + 12.0    # top of the holding finger
 rear_tip   = h + 28.0    # top of the trip finger
@@ -56,7 +56,7 @@ stock_w    = 3.75 * IN   # laminated stock: 2x6 + 3/4" plywood + 2x6, left SOLID
 stock_d    = 5.5 * IN    # actual depth of a 2x6
 board_t    = 1.5 * IN    # each 2x6
 ply_t      = stock_w - 2 * board_t   # the plywood core
-axle_d     = 5 / 8 * IN  # claw axle (spans the stock: 5/8" Grade 8)
+axle_d     = 1 / 2 * IN  # claw axle (spans the stock: 1/2" Grade 8; double shear ~25,500 lbf)
 pin_d      = 1 / 2 * IN  # sear pivot (1/2" Grade 8)
 y_top      = h - bolt_d / 2          # top of stock = track the bolt rides on
 y_bot      = y_top - stock_d
@@ -130,7 +130,7 @@ claw_outline = claw_outline.buffer(1.5, resolution=16).buffer(-1.5, resolution=1
 claw_outline = unary_union([claw_outline, lobe]).difference(throat)
 
 claw_holes = {
-    "axle":      ((0, 0), axle_d + 0.2),     # 5/8" pivot bolt
+    "axle":      ((0, 0), axle_d + 0.2),     # 1/2" axle bolt
     "pin_1":     (P2(-30, 30), 4.7),         # 3/16" x 1/4" roll pin: holds the two 1/8" layers together, flush both faces
     "pin_2":     (P2(-125, 30), 4.7),
     "claw_lock": (P2(-170, 26), 8.0),        # cut undersize, ream 3/8" through frame+claw+stock at assembly
@@ -361,7 +361,7 @@ hook_w = 2.0 * IN
 check("bolt and draw hook run between the claws", gap > max(bolt_d, hook_w) + 20,
       f"{gap:.1f} mm clear between claws vs bolt {bolt_d:.1f}, hook {hook_w:.0f}")
 check("frame below string plane", frame_outline.bounds[3] <= h - string_d / 2 - 3)
-axle_hw_r = 0.65 * IN                   # SAE washer under the axle nut
+axle_hw_r = 0.55 * IN                   # 1/2" SAE washer (1-1/16" OD) under the axle nut
 check("axle nut and washer below the rope", axle_hw_r < h - string_d / 2 - 1.5, f"{h - string_d / 2 - axle_hw_r:.1f} mm")
 check("pocket holds every moving part with clearance", pocket_full.contains(sweep.buffer(1.0)),
       f"min clearance {min(pocket_full.exterior.distance(Point(p)) for p in sweep.buffer(0.01).exterior.coords):.1f} mm")

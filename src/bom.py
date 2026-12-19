@@ -12,13 +12,9 @@ REPO = "https://github.com/jhandel/ballista-string-catch"
 # row: (part_no, need_spec, qty, title, url, buy, work, notes, alt_title, alt_url)
 SECTIONS = [
  ("Fasteners", "Use as bought.", [
-  ("8", "⅝″-11 × 5½″ hex bolt, Grade 8, partly threaded", "1",
-   "Grade 8 hex bolt, 5/8″-11 × 5-1/2″, yellow zinc, partially threaded", "https://www.amazon.com/clp/B00A31IVHA", "1", "",
-   "Claw axle. Check the pack quantity on the listing.",
-   "70-pack, if that listing is gone", "https://www.amazon.com/Screws-Yellow-Plating-Coarse-Diameter/dp/B07CQ94Z9Y"),
-  ("9, 10", "½″-13 × 5½″ hex bolt, Grade 8 (pivot) and Grade 5 or better (mounts), with nylocs and washers", "5",
+  ("8, 9, 10", "½″-13 × 5½″ hex bolt, Grade 8 (axle and pivot) and Grade 5 or better (mounts), with nylocs and washers", "6",
    "1/2″-13 × 5-1/2″ Grade 8 hex bolts, 4-pack, with flat washers and nylon lock nuts", "https://www.amazon.com/Grade-Bolts-4-Pack-Washers-Nylon/dp/B0GR75BX17", "2 packs", "",
-   "Sear pivot and the 4 mount bolts, with 3 spare. Grade 8 on the mounts is an upgrade. The nylocs and flat washers in the packs cover all five; the flat washers go on the pivot.",
+   "Claw axle, sear pivot and the 4 mount bolts, with 2 spare. The axle and pivot must be Grade 8; Grade 8 on the mounts is an upgrade. The nylocs and flat washers in the packs cover all six; the flat washers go on the axle and pivot.",
    "Grade 8, pack of 10 (add nylocs)", "https://www.amazon.com/Hard-Find-Fastener-014973253660-Piece-10/dp/B008RNST0A"),
   ("11", "5/16″-18 × 5″ hex bolt", "2",
    "Hex cap screws, Grade 5, zinc, 5/16″-18 × 5″, partial thread, 25", "https://www.amazon.com/Hex-Cap-Screws-Grade-Zinc/dp/B01AZW558O", "1", "",
@@ -28,17 +24,10 @@ SECTIONS = [
    "5/16-18 × 4-1/2 hex head bolt, Grade 5, zinc", "https://www.amazon.com/16-18-Head-Bolt-Grade-Zinc/dp/B002YP17KQ", "1", "",
    "Crossbar.",
    "25-pack, fully threaded", "https://www.amazon.com/Fully-Threaded-Grade-Plated-Quantity/dp/B07GT79TL1"),
-  ("15", "⅝″-11 nylon-insert lock nut, Grade 8", "1",
-   "Grade 8 nylon-insert hex locknuts, 5/8″-11, pack of 10", "https://www.amazon.com/Grade-Nylon-Insert-Hex-Locknuts-11/dp/B00O7S6ARS", "1", "",
-   "Axle.", "", ""),
   ("15", "5/16″-18 nylon-insert lock nut", "3",
    "5/16-18 Grade 8 nylon lock nut, 50", "https://www.amazon.com/16-18-Grade-Nylon-Coarse-Thread/dp/B0B5YQKVXV", "1", "",
    "Two stop bolts and the crossbar.",
    "Makers Bolt Grade 8, 25-pack", "https://www.amazon.com/Insert-Locknuts-Yellow-Zinc-Plated-Finish/dp/B0DRMJYNZ6"),
-  ("15", "⅝″ SAE flat washer, hardened", "2",
-   "5/8″ Grade 8 SAE flat washer, ASTM F436, yellow zinc, 20-pack", "https://www.amazon.com/Yellow-F436-SAE-Washer-INFAST/dp/B0FBHY3H81", "1", "",
-   "Under the axle head and nut.",
-   "Makers Bolt, 50-pack", "https://www.amazon.com/clp/B0D659NGQT"),
   ("10", "½″ × 1½″ fender washer", "8",
    "1/2″ × 1-1/2″ fender washer, zinc, 25-pack", "https://www.amazon.com/Fender-Washer-B18-21-1-Industrial-Commercial/dp/B0DFK4BPTP", "1", "",
    "Under the mount bolt heads and nuts, to spread the load on the wood.",
@@ -52,12 +41,9 @@ SECTIONS = [
    "Roll pins 3/16 × 1/2, 420 stainless, 25-pack", "https://www.amazon.com/Stainless-Corrosion-Resistant-Manufacturing-Equipment/dp/B085MJR11P", "1", "Cut to length",
    "¼″ pins aren't sold. Cut five ½″ pins in half (or ¼″ pieces from 1″ store pins) with a cutoff wheel and file the ends square. Each must finish flush with the ¼″ plate pair: there is only 1⁄32″ to spare in the pocket.",
    "18-8 stainless, 3/16 × 1/2", "https://www.amazon.com/Diameter-Stainless-Steel-Slotted-Spring/dp/B07VD39H17"),
-  ("6", "Thrust washer about 1⁄32″ thick, ⅝″ ID", "2",
-   "DIN 988 stainless shim washers, M16 × 22 × 1.0 mm, 10", "https://www.amazon.com/Stainless-Adjusting-Washers-Ultra-Thin-Gaskets/dp/B0G6FJ97G3", "1", "",
-   "Axle, between claw and frame plate. 1.0 mm is a touch over the 0.8 mm design value and leaves about 0.6 mm clearance in the pocket.", "", ""),
-  ("6", "Thrust washer about 1⁄32″ thick, ½″ ID", "2",
+  ("6", "Thrust washer about 1⁄32″ thick, ½″ ID", "4",
    "Precision Brand PB-25133 round shim, 1/2″ ID × 3/4″ OD × 0.020″, 1010 hard steel", "https://www.amazon.com/clp/B002RRNA38", "1", "",
-   "Sear pivot. Use one or two per side; anything 0.5 to 1.0 mm thick that fits over ½″ works.", "", ""),
+   "Axle and sear pivot, between each moving plate and its frame plate. Check the pack count: you need four. Stack one or two per spot to about 0.8 mm; anything 0.5 to 1.0 mm thick that fits over ½″ works, including DIN 988 M13 × 19 shims.", "", ""),
   ("7, 13", "½″ OD × 5/16″ ID steel tube: 4 stop spacers 5/16″ long, 1 crossbar tube 81 mm (3³⁄₁₆″)", "1 tube",
    "1/2″ OD × 5/16″ ID × 8″ seamless steel tube, 2-pack", "https://www.amazon.com/MetalSpacersOnline-Spacer-Seamless-Straight-Tubing/dp/B0DS95BJMP", "1", "Cut to length",
    "Cut four spacers exactly 5/16″ (7.9 mm), the pocket depth, and the crossbar tube at 81 mm. A hacksaw is fine; square and deburr the ends. Uses about 4½″ of one tube.", "", ""),
@@ -83,10 +69,7 @@ SECTIONS = [
    "Claw faces, sear noses and both pivots. The lanyard-pull figures assume lubricated steel.",
    "Moly AP 43003", "https://www.amazon.com/Anti-Seize-Technology-Metal-Assembly-Paste/dp/B00VM2S1LU"),
  ]),
- ("Tools for this build", "The sizes a general workshop may not have. Ordinary drill bits (½″, which is already 6″ long as a standard bit, plus ⅛″ and 5/32″), a router, a vise and a cutoff wheel or hacksaw are assumed.", [
-  ("", "⅝″ drill bit, for the claw axle hole through the wood", "1",
-   "Hertel HSS drill, 5/8″, 1/2″ reduced shank, 6″ long", "https://www.amazon.com/Hertel-Reduced-Cutting-Finish-Straight-Cylindrical/dp/B0FR9YZCP7", "1", "",
-   "Hole A, straight through from side A in the drill plate. It needs 4¾″ past the chuck, so 6″ long.", "", ""),
+ ("Tools for this build", "The sizes a general workshop may not have. Ordinary drill bits (½″ for holes A, P and M1–M4, which is already 6″ long as a standard bit, plus ⅛″ and 5/32″), a router, a vise and a cutoff wheel or hacksaw are assumed.", [
   ("", "½″ top-bearing pattern bit", "1",
    "Freud 42-116 flush trim bit, 1/2″ diameter, 1/2″ shank, bearing", "https://www.amazon.com/Freud-Bearing-Flush-Shank-42-116/dp/B0000225YD", "1", "",
    "Pockets, 5⁄16″ deep, following the printed router template. Check the bearing is on top (shank end) for template work.", "", ""),
@@ -113,7 +96,7 @@ SECTIONS = [
 
 NOT_AMAZON = [
  ("Steel plates", "Cut at home on the laser from the three DXFs in docs/files/ (millimetres), each four times from ⅛″ (0.125″) sheet. Sheet: about 12″ × 18″ of 4130 for the four claw and four sear layers, and about 12″ × 24″ of A36 or other mild steel for the four frame plates, each with room for a test cut. Mild steel is fine for a first, prototype claw. "
-  "Suggestions for the cut: (1) cut a test coupon with a ⅝″ and a ½″ hole first and check the bolts slide in, adjusting kerf compensation if they don't; "
+  "Suggestions for the cut: (1) cut a test coupon with a ½″ and a 5/16″ hole first and check the bolts slide in, adjusting kerf compensation if they don't; "
   "(2) nitrogen or air assist leaves a clean edge, while oxygen leaves oxide scale that must come off the claw notch, sear nose and holes before you stone them, because scale flakes under load; "
   "(3) knock the dross off the underside so each pair of layers sits dead flat; (4) number the layers as they come off the bed and keep each pair facing the same way.", []),
  ("Stock", "Two 2×6s and a strip of ¾″ plywood, laminated to 3¾″ × 5½″: a lumber yard or home centre.", []),
@@ -123,17 +106,13 @@ NOT_AMAZON = [
 # Where to buy: (key, note). Keys: store = Home Depot / Lowe's shelf item; check = sometimes in store, look first;
 # amazon = order it; auto = auto-parts store. Matched on the start of the design spec. Store stock wasn't checked.
 WHERE = {
- "⅝″-11 × 5½″": ("amazon", "Stores don't list ⅝″-11 Grade 8 at 5½″. Home Depot has Grade 8 ⅝″-18 × 5½″ (fine thread); that works as the axle with a ⅝″-18 nyloc."),
- "½″-13 × 5½″": ("check", "Grade 5 at 5½″ is common in store and fine for the mounts. Grade 8 at 5½″ wasn't found in store, so order the pivot bolt if they don't have it."),
+ "½″-13 × 5½″": ("check", "Grade 5 at 5½″ is common in store and fine for the mounts. Grade 8 at 5½″ wasn't found in store, so order the two Grade 8 bolts (axle and pivot) if they don't have them."),
  "5/16″-18 × 5″": ("store", ""),
  "5/16″-18 × 4½″": ("store", ""),
- "⅝″-11 nylon": ("store", "Match the thread to your axle bolt: ⅝″-18 if you use the fine-thread store bolt."),
  "5/16″-18 nylon": ("store", ""),
- "⅝″ SAE": ("store", ""),
  "½″ × 1½″": ("store", ""),
  "5/16″ SAE": ("store", ""),
  "³⁄₁₆″ × ¼″": ("store", "Home Depot has Prime-Line ³⁄₁₆″ × 1″; cut ¼″ pieces from them."),
- "Thrust washer about 1⁄32″ thick, ⅝″": ("amazon", "Lowe's Hillman ⅝″ × 1″ × 18 ga machine bushing is a tight backup: 1.2 mm leaves about 0.4 mm in the pocket."),
  "Thrust washer about 1⁄32″ thick, ½″": ("amazon", "A thin Hillman ½″ machine bushing at Lowe's would also do."),
  "½″ OD × 5/16″ ID": ("amazon", "Not in either store at this size."),
  "⅜″ ball-lock": ("amazon", "Store pins top out around 2¾″ grip."),
@@ -142,7 +121,6 @@ WHERE = {
  "¼″ screw eye": ("store", ""),
  "Lanyard": ("store", ""),
  "Molybdenum": ("auto", "Sold as moly assembly lube."),
- "⅝″ drill bit": ("store", ""),
  "½″ top-bearing": ("store", "Home Depot has the Diablo DR50102."),
  "5/16″ × 6″": ("check", "Aircraft-length bits are sometimes in store (Irwin)."),
  "⅜″ × 6″": ("check", "Aircraft-length bits are sometimes in store."),

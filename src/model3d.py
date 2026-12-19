@@ -119,7 +119,7 @@ COLORS = {
 def stock_part(z0, z1, pocket_side):
     s = cq.Solid.makeBox(STOCK_X[1] - STOCK_X[0], y_top - y_bot, z1 - z0, V(STOCK_X[0], y_bot, z0))
     cuts = []
-    for c, d in [((0, 0), 5 / 8 * IN + 0.4), (SP, 0.5 * IN + 0.4), (S1, 5 / 16 * IN + 0.4), (S2, 5 / 16 * IN + 0.4),
+    for c, d in [((0, 0), 1 / 2 * IN + 0.4), (SP, 0.5 * IN + 0.4), (S1, 5 / 16 * IN + 0.4), (S2, 5 / 16 * IN + 0.4),
                  (CL, 3 / 8 * IN + 0.3)] + [(m, 0.5 * IN + 0.4) for m in (M1, M2, M3, M4)]:
         cuts.append(cyl(d / 2, z0 - 1, z1 + 1, c))
     if pocket_side:
@@ -165,9 +165,9 @@ def side(sg):
         add(f"Roll pin ³⁄₁₆″ × ¼″, {nm} side", 5, f"rollpin_{nm}", mz(rollpin), pos=(c[0], c[1], 0),
             explode=ez(E["pins"]), color="pin", group=nm)
     # thrust washers
-    add(f"Thrust washer 1⁄32″, ⅝″ ID, {nm} side", 6, f"tw58_{nm}", mz(lambda: tube(13.5, 8.2, z_out, ZS)),
+    add(f"Thrust washer 1⁄32″, ½″ ID (axle), {nm} side", 6, f"twax_{nm}", mz(lambda: tube(11.0, 6.6, z_out, ZS)),
         explode=ez(E["wash"]), color="washer", group=nm)
-    add(f"Thrust washer 1⁄32″, ½″ ID, {nm} side", 6, f"tw12_{nm}", mz(lambda: tube(11.0, 6.6, z_out, ZS)), pos=(SP[0], SP[1], 0),
+    add(f"Thrust washer 1⁄32″, ½″ ID (pivot), {nm} side", 6, f"tw12_{nm}", mz(lambda: tube(11.0, 6.6, z_out, ZS)), pos=(SP[0], SP[1], 0),
         explode=ez(E["wash"]), color="washer", group=nm)
     # stop spacers
     for c in (S1, S2):
@@ -184,7 +184,7 @@ side(-1)
 # ---- through-bolts: heads near side, nyloc nuts far side
 #  key: (centre, dia, length, head across-flats, head h, nut h, washer OD, grade, label, num)
 BOLTS = [
-    ("axle", (0, 0), 5 / 8 * IN, 5.5 * IN, 15 / 16 * IN, 10.0, 17.5, 1.3125 * IN, "g8", "Claw axle ⅝″-11 × 5½″ Grade 8", 8),
+    ("axle", (0, 0), 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.0625 * IN, "g8", "Claw axle ½″-13 × 5½″ Grade 8", 8),
     ("pivot", SP, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.0625 * IN, "g8", "Sear pivot ½″-13 × 5½″ Grade 8", 9),
 ] + [(f"mount{i + 1}", m, 0.5 * IN, 5.5 * IN, 0.75 * IN, 8.0, 15.0, 1.5 * IN, "g5", f"Mount bolt ½″-13 × 5½″ Grade 5 (M{i + 1})", 10)
      for i, m in enumerate((M1, M2, M3, M4))] + [

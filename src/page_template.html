@@ -163,7 +163,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div class="asm">
 <figure>/*ORTHO*/<figcaption>Plan and side elevation to scale, prod on the right. The prod flex and the 24″ from prod to claw are illustrative: put the claw where the rope sits at your full draw.</figcaption></figure>
 <div>
-<figure class="sect">/*SECTION*/<figcaption>Section A–A, at the claw axle. Reading across: frame plate, washer, claw in its pocket, solid stock, then the same again. The ⅝″ axle runs through all of it.</figcaption></figure>
+<figure class="sect">/*SECTION*/<figcaption>Section A–A, at the claw axle. Reading across: frame plate, washer, claw in its pocket, solid stock, then the same again. The ½″ axle runs through all of it.</figcaption></figure>
 <ul style="margin-top:18px">
 <li><b>Rope height is the one dimension to get right.</b> The rope centre sits /*RH*/ above the top of the stock, the centre of a 1.125″ PEX bolt lying on it.</li>
 <li><b>Mount the prod low.</b> Keep the top of the spring pack below the top of the stock so the bolt flies over it. The rope then runs slightly downhill from the claw to the prod eyes, which is the safe direction: it pushes the rope down into the throat, not up over the finger.</li>
@@ -207,7 +207,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <h3>1.125″ OD yellow PEX gas pipe</h3>
 <ul>
 <li>The claws are 81 mm (3³⁄₁₆″) apart, so the bolt rides on the top of the stock with lots of room either side.</li>
-<li>The claw axle sits 0.98″ below the rope centre and 0.42″ below the top of the stock, so the pipe clears the ⅝″ axle as it passes over.</li>
+<li>The claw axle sits 0.98″ below the rope centre and 0.42″ below the top of the stock, so the pipe clears the ½″ axle as it passes over.</li>
 <li>Give each bolt a solid plug at the back, so the rope pushes on a flat face, not the thin pipe wall. Check this against your rules for bolt construction.</li>
 </ul>
 </div>
@@ -292,7 +292,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Item</th><th>Qty</th><th>Where</th></tr></thead>
 <tbody>
-<tr><td>⅝″-11 Grade 8 bolt, 5½″, partly threaded, nyloc</td><td>1</td><td>Claw axle, through the stock</td></tr>
+<tr><td>½″-13 Grade 8 bolt, 5½″, partly threaded, nyloc</td><td>1</td><td>Claw axle, through the stock</td></tr>
 <tr><td>½″-13 Grade 8 bolt, 5½″, nyloc</td><td>1</td><td>Sear pivot, through the stock</td></tr>
 <tr><td>½″-13 Grade 5 bolt, 5½″, large washers, nyloc</td><td>4</td><td>Frame plates to stock</td></tr>
 <tr><td>5/16″ bolt, 5″, nyloc, with a ½″ OD × 5⁄16″ steel spacer in each pocket</td><td>2</td><td>Open stop and overtravel stop</td></tr>
@@ -318,7 +318,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div>
 <h3>Stress at 1,000 lbf</h3>
 <div class="scroll"><table class="stack" id="stab"><thead><tr><th>Location</th><th>Stress</th><th>Margin to yield</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Plates against A36 (250 MPa), axle and pivot against Grade 8 (896 MPa), ignoring any help from the wood, which now supports the axle and pivot along their whole length.</p>
+<p class="note">Plates against A36 (250 MPa), axle and pivot against Grade 8 (896 MPa), ignoring any help from the wood, which now supports the axle and pivot along their whole length. The ½″ Grade 8 axle runs in double shear, good for about 25,500 lbf: over 17 times the axle load at 1,000 lbf.</p>
 </div>
 </div>
 </div>
@@ -381,7 +381,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <ol class="steps">
 <li><b>Mark</b>Square the axle line around all four faces of the stock.</li>
 <li><b>Clamp the plate</b>Hook the drill plate's lip over the top of the stock on side A, set both V notches on the axle line, and clamp it through the two CLAMP pads from the bottom edge. Clamp a scrap board on side B behind the holes to stop tear-out.</li>
-<li><b>Drill</b>Drill all eight holes straight through from side A, each with the bit stamped beside its bore: ⅝″ for A, ½″ for P and M1–M4, 5⁄16″ for S1 and S2. Each needs 4¾″ of bit past the chuck, so use 6″ bits; a standard ½″ bit is already 6″. Back the bit out to clear chips every inch or so. If a bolt is tight later, run the same bit back through from side B.</li>
+<li><b>Drill</b>Drill all eight holes straight through from side A, each with the bit stamped beside its bore: ½″ for A, P and M1–M4, 5⁄16″ for S1 and S2. Each needs 4¾″ of bit past the chuck, so use 6″ bits; a standard ½″ bit is already 6″. Back the bit out to clear chips every inch or so. If a bolt is tight later, run the same bit back through from side B.</li>
 <li><b>Rout face A</b>Tape the router template on and pin it with ½″ dowels through M1–M4. Set the cutter 5⁄16″ below the template and rout in two passes, clockwise round the window.</li>
 <li><b>Rout face B</b>Turn the template over, pin it to the other face the same way, and rout the second pocket.</li>
 <li><b>Finish</b>Pilot and fit the screw eye underneath. Leave L for assembly.</li>
@@ -484,7 +484,7 @@ $('figs').innerHTML=figs.map(([v,l,h])=>`<div class="${h?'hot':''}"><b>${v}</b><
 const max=Math.max(...D.forces.map(f=>f.trigger_pull_lbf));
 $('bars').innerHTML=D.forces.map(f=>`<div class="bar ${f.string_lbf==1000?'d':''}"><span>${f.string_lbf.toLocaleString()} lbf string</span><i style="width:${(f.trigger_pull_lbf/max*100).toFixed(1)}%"></i><em>${f.trigger_pull_lbf} lbf</em></div>`).join('');
 $('ftab').tBodies[0].innerHTML=D.forces.map(f=>`<tr><td>${f.string_lbf.toLocaleString()} lbf</td><td>${f.sear_load_lbf} lbf</td><td>${f.axle_load_lbf.toLocaleString()} lbf</td><td>${f.trigger_pull_lbf} lbf</td></tr>`).join('');
-const sl={sear_face_bearing:['Sear face contact',250],front_finger_bending:['Claw holding finger, bending',250],axle_bearing_in_plate:['Axle hole bearing, claw plate (2 × ⅛″)',250],axle_bearing_in_frame_plate:['Axle hole bearing, frame plate (2 × ⅛″)',250],claw_lock_pin_shear_if_sear_fails:['Claw-lock pin shear, sear failed',250],axle_bending:['⅝″ axle bending, claw to frame plate',896],sear_pivot_bending:['½″ sear pivot bending',896]};
+const sl={sear_face_bearing:['Sear face contact',250],front_finger_bending:['Claw holding finger, bending',250],axle_bearing_in_plate:['Axle hole bearing, claw plate (2 × ⅛″)',250],axle_bearing_in_frame_plate:['Axle hole bearing, frame plate (2 × ⅛″)',250],claw_lock_pin_shear_if_sear_fails:['Claw-lock pin shear, sear failed',250],axle_bending:['½″ axle bending, claw to frame plate',896],sear_pivot_bending:['½″ sear pivot bending',896]};
 $('stab').tBodies[0].innerHTML=Object.entries(D.stress).filter(([k])=>sl[k]).map(([k,v])=>`<tr><td>${sl[k][0]}</td><td>${Math.round(v)} MPa</td><td>${(sl[k][1]/v).toFixed(1)}×</td></tr>`).join('');
 
 const pl=[['claw','Claw'],['sear','Sear and trigger arm'],['frame','Frame plate']];
